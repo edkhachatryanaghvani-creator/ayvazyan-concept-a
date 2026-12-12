@@ -1,220 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hy">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayvazyan &amp; Partners — Redesign concept 01</title>
-<meta name="description" content="Redesign concept by Eduard Khachatryan. Not the official website of Ayvazyan & Partners.">
+<title>Ayvazyan &amp; Partners — Կայքի վերադիզայնի կոնցեպտ</title>
+<meta name="description" content="Վերադիզայնի կոնցեպտ՝ Էդուարդ Խաչատրյանի կողմից։ Ayvazyan & Partners-ի պաշտոնական կայքը չէ։">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="hy" href="">
+<link rel="alternate" hreflang="ru" href="ru/">
+<link rel="alternate" hreflang="en" href="en/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Armenian:wght@400;500;600&family=Noto+Serif+Armenian:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F2EE;--paper:#FFFFFF;--ink:#0C0C0C;--soft:#6B6A66;--line:rgba(12,12,12,.14);
-  --accent:#1F3BFF;--accent-ink:#FFFFFF;
-  --d:'Inter Tight',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;
+  --bg:#F3F2EE;--white:#FFFFFF;--ink:#0C0C0C;--soft:#6B6A66;--line:rgba(12,12,12,.14);
+  --accent:#1F3BFF;--accent2:#7C8CFF;--accent3:#A9B4FF;
+  --d:'Inter Tight','Noto Sans Armenian',system-ui,sans-serif;--b:'Inter','Noto Sans Armenian',system-ui,sans-serif;--m:'IBM Plex Mono','Noto Sans Armenian',ui-monospace,monospace;
   --pad:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.8,.2,1);
   --ab-bg:#F3F2EE;--ab-ink:#0C0C0C;--ab-soft:#6B6A66;--ab-accent:#1F3BFF;--ab-on-accent:#fff;--ab-line:rgba(12,12,12,.2);--ab-radius:18px;--ab-head:'Noto Sans Armenian',sans-serif;
+  --tr:-.045em;--tr2:-.035em;
 }
+html[lang=hy]{--tr:-.025em;--tr2:-.02em}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--b);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img,svg{display:block}
 .wrap{padding-inline:var(--pad)}
-.lbl{font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lbl{font:500 12px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+html[lang=hy] .lbl{letter-spacing:.02em}
 .amp{color:var(--accent)}
 
-/* concept ribbon */
 .ribbon{background:var(--ink);color:#fff;font:400 12px/1.4 var(--m);text-align:center;padding:8px var(--pad)}
-.ribbon b{font-weight:500;color:#A9B4FF}
+.ribbon b{font-weight:500;color:var(--accent3)}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(243,242,238,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.sc{border-color:var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(243,242,238,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.logo{font:600 20px/1 var(--d);letter-spacing:-.02em;white-space:nowrap}
-.nav{display:flex;gap:28px;font:500 14px var(--b)}
-.nav a{position:relative}.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .35s var(--ease)}
-.nav a:hover::after{right:0}
-.hd__r{display:flex;align-items:center;gap:18px}
-.lang{font:500 12px var(--m);color:var(--soft)}.lang b{color:var(--ink);font-weight:500}
-.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:500 14px var(--b);transition:background .25s}
+.logo{font:600 20px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.nav{display:flex;gap:26px;font:500 14px var(--b)}
+.nav a{position:relative;color:#3a3a38}.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--accent);transition:right .35s var(--ease)}
+.nav a:hover::after,.nav a.on::after{right:0}.nav a.on{color:var(--ink)}
+.hd__r{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;font:500 12px var(--m)}
+.lang a{padding:7px 10px;border-radius:999px;color:var(--soft);transition:background .2s,color .2s}
+.lang a.on{background:var(--ink);color:#fff}
+.lang a:not(.on):hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:500 14px var(--b);transition:background .25s,color .25s;border:0;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--accent)}
 .btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}.btn:hover svg{transform:translateX(3px)}
+.btn--w{background:#fff;color:var(--ink)}.btn--w:hover{background:var(--ink);color:#fff}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;align-items:center;justify-content:center;cursor:pointer}
 .burger span{display:block;width:16px;height:1.5px;background:var(--ink);box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
 .mnav{display:none}
 
+/* side section index */
+.sx{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:6px}
+.sx a{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:22px;font:500 11px var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.sx a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;background:var(--white);padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.sx a i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:all .3s var(--ease);flex:none}
+.sx a:hover span,.sx a.on span{opacity:1;transform:none}
+.sx a.on i{background:var(--accent);border-color:var(--accent);height:22px;border-radius:999px}
+.sx.dark a{color:rgba(255,255,255,.6)}
+
+/* bands */
+.band{position:relative;padding-block:clamp(80px,9vw,140px)}
+.band--paper{background:var(--bg)}
+.band--white{background:var(--white)}
+.band--ink{background:var(--ink);color:#fff}
+.band--blue{background:var(--accent);color:#fff}
+.band--ink .lbl,.band--blue .lbl{color:rgba(255,255,255,.62)}
+
+/* section head */
+.sh{display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:var(--pad);align-items:start;padding-top:22px;border-top:1px solid currentColor;margin-bottom:clamp(44px,5vw,76px)}
+.sh__n{display:flex;align-items:baseline;gap:14px}
+.sh__n b{font:500 clamp(44px,5vw,76px)/.85 var(--d);letter-spacing:-.05em;color:var(--accent)}
+.band--blue .sh__n b{color:#fff}
+.band--ink .sh__n b{color:var(--accent2)}
+.sh__t{display:grid;gap:18px}
+.sh h2{font:500 clamp(34px,4.6vw,72px)/1.02 var(--d);letter-spacing:var(--tr2);margin:0;max-width:20ch}
+html[lang=hy] .sh h2{font-size:clamp(30px,3.8vw,58px);line-height:1.12}
+.sh p{margin:0;max-width:56ch;color:var(--soft);font-size:17px}
+.band--ink .sh p,.band--blue .sh p{color:rgba(255,255,255,.72)}
+
 /* hero */
-.hero{padding-top:clamp(56px,9vw,128px)}
-.hero h1{font:500 clamp(48px,9.4vw,148px)/.94 var(--d);letter-spacing:-.045em;margin:0;max-width:14ch}
+.hero{padding-block:clamp(56px,8vw,112px) clamp(80px,9vw,130px)}
+.hero h1{font:500 clamp(48px,9.2vw,146px)/.94 var(--d);letter-spacing:var(--tr);margin:24px 0 0;max-width:14ch}
+html[lang=hy] .hero h1{font-size:clamp(40px,7vw,112px);line-height:1.04;max-width:15ch}
+html[lang=ru] .hero h1{font-size:clamp(44px,8vw,128px)}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero__row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:clamp(36px,5vw,64px);align-items:end}
-.hero__row p{font:400 clamp(18px,1.6vw,22px)/1.45 var(--b);margin:0;max-width:34ch}
+.hero__row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:clamp(36px,5vw,60px);align-items:end}
+.hero__row p{font:400 clamp(18px,1.6vw,22px)/1.45 var(--b);margin:0 0 24px;max-width:36ch}
 .hero__meta{display:flex;justify-content:flex-end;gap:40px}
 .hero__meta div{display:grid;gap:8px}.hero__meta strong{font:500 15px var(--b)}
-.stage{position:relative;margin-top:clamp(40px,6vw,80px);height:clamp(360px,46vw,680px);border-radius:28px;overflow:hidden;background:#0C0C0C;isolation:isolate}
-.stage__g{position:absolute;inset:-20%;background:
-  radial-gradient(40% 50% at 28% 40%,#1F3BFF 0,transparent 70%),
-  radial-gradient(35% 45% at 72% 62%,#7C8CFF 0,transparent 70%),
-  radial-gradient(30% 40% at 55% 20%,#0A1A8F 0,transparent 70%);filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg) scale(1.05)}}
-.stage::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.55;z-index:1}
-.stage__amp{position:absolute;right:clamp(-40px,-2vw,0px);bottom:-.18em;font:500 clamp(260px,42vw,640px)/1 var(--d);color:rgba(255,255,255,.92);letter-spacing:-.06em;z-index:2;mix-blend-mode:overlay}
+.stage{position:relative;margin-top:clamp(40px,6vw,80px);height:clamp(380px,46vw,680px);border-radius:28px;overflow:hidden;background:#0C0C0C;isolation:isolate}
+.stage__img{position:absolute;inset:0;background:url(assets/img/hero-training.jpg) center 30%/cover;filter:grayscale(1) contrast(1.05)}
+.stage__tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.85) 0%,rgba(12,12,12,.3) 55%,rgba(31,59,255,.55) 100%)}
+.stage__amp{position:absolute;right:clamp(-40px,-2vw,0px);bottom:-.18em;font:500 clamp(260px,42vw,640px)/1 'Inter Tight',sans-serif;color:rgba(255,255,255,.92);letter-spacing:-.06em;z-index:2;mix-blend-mode:overlay}
 .stage__ring{position:absolute;left:clamp(24px,4vw,56px);top:clamp(24px,4vw,56px);width:clamp(120px,13vw,180px);aspect-ratio:1;z-index:3;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.stage__ring text{font:500 10.5px var(--m);letter-spacing:.2em;fill:#fff;text-transform:uppercase}
-.stage__cap{position:absolute;left:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,48px);z-index:3;color:#fff;max-width:420px}
+.stage__ring text{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;fill:#fff;text-transform:uppercase}
+.stage__cap{position:absolute;left:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,48px);z-index:3;color:#fff;max-width:460px}
 .stage__cap .lbl{color:rgba(255,255,255,.6)}
 .stage__cap p{font:500 clamp(20px,2vw,28px)/1.25 var(--d);letter-spacing:-.02em;margin:12px 0 0}
 
-/* sections */
-section{padding-top:clamp(80px,10vw,150px)}
-.sh{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:var(--pad);align-items:start;margin-bottom:clamp(40px,5vw,72px)}
-.sh h2{font:500 clamp(34px,4.6vw,72px)/1 var(--d);letter-spacing:-.035em;margin:0;max-width:18ch}
-.intro p{font:400 clamp(24px,2.8vw,42px)/1.22 var(--d);letter-spacing:-.025em;margin:0;max-width:30ch}
-.intro p span{color:var(--soft)}
+/* clients */
+.lg{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lg__i{position:relative;display:grid;place-items:center;height:150px;padding:28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .35s}
+.lg__i img{max-width:min(150px,100%);max-height:64px;width:auto;height:auto;object-fit:contain;opacity:.62;filter:grayscale(1);transition:opacity .3s,transform .5s var(--ease)}
+.lg__i:hover{background:var(--bg)}
+.lg__i:hover img{opacity:1;transform:scale(1.05)}
+.lg__i small{position:absolute;left:12px;top:10px;font:500 10px var(--m);color:#B3B2AD}
+.lg__note{margin-top:18px;display:flex;justify-content:space-between;gap:20px;color:var(--soft);font-size:14px}
 
-/* services list */
+/* STAY */
+.intro{display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:var(--pad);margin-bottom:clamp(48px,5vw,80px)}
+.intro p{font:400 clamp(24px,2.6vw,40px)/1.25 var(--d);letter-spacing:-.02em;margin:0;max-width:32ch}
+.intro p span{color:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.pills span{font:500 12px var(--m);padding:8px 12px;border-radius:999px;border:1px solid var(--ink)}
 .svc{border-top:1px solid var(--ink)}
-.svc__i{position:relative;display:grid;grid-template-columns:minmax(160px,1fr) 2fr 1fr 56px;gap:var(--pad);align-items:center;padding:34px 0;border-bottom:1px solid var(--line);cursor:pointer;isolation:isolate}
+.svc__i{position:relative;display:grid;grid-template-columns:minmax(180px,1fr) 2fr 1fr 56px;gap:var(--pad);align-items:center;padding:30px 0;border-bottom:1px solid var(--line);isolation:isolate}
 .svc__i::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
 .svc__i:hover::before{transform:scaleY(1)}
 .svc__i:hover{color:#fff}.svc__i:hover .lbl,.svc__i:hover p{color:rgba(255,255,255,.8)}
-.svc__i h3{font:500 clamp(28px,3.4vw,52px)/1 var(--d);letter-spacing:-.03em;margin:0}
+.svc__i h3{font:500 clamp(26px,3vw,46px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
+html[lang=hy] .svc__i h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.01em}
 .svc__i p{margin:0;color:var(--soft);font-size:15px;max-width:36ch;transition:color .3s}
 .svc__arr{width:56px;height:56px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease)}
 .svc__i:hover .svc__arr{transform:rotate(-45deg);background:#fff;color:var(--accent);border-color:#fff}
 .svc__arr svg{width:20px;height:20px}
 
 /* ticker */
-.tick{margin-top:clamp(80px,10vw,150px);border-block:1px solid var(--ink);overflow:hidden;padding:22px 0}
-.tick__t{display:flex;gap:56px;width:max-content;animation:tick 32s linear infinite;font:500 clamp(28px,3.4vw,48px)/1 var(--d);letter-spacing:-.03em;white-space:nowrap}
-.tick__t span::after{content:"\2192";color:var(--accent);margin-left:56px}
+.tick{background:var(--ink);color:#fff;overflow:hidden;padding:26px 0}
+.tick__t{display:flex;gap:56px;width:max-content;animation:tick 36s linear infinite;font:500 clamp(26px,3.2vw,46px)/1 var(--d);letter-spacing:-.03em;white-space:nowrap}
+.tick__t span::after{content:"\2192";color:var(--accent2);margin-left:56px}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-/* sectors */
-.sect{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;background:var(--paper);border-radius:22px;padding:28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .5s var(--ease)}
-.card:hover{transform:translateY(-6px)}
-.card h3{font:500 clamp(26px,2.4vw,36px)/1.05 var(--d);letter-spacing:-.03em;margin:0 0 12px}
-.card p{margin:0;color:var(--soft);font-size:15px;max-width:30ch}
-.shape{position:absolute;right:-30px;top:-30px;width:220px;height:220px}
-
-/* facts */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.fact{padding:28px 24px 0 0;border-right:1px solid var(--line)}
-.fact:last-child{border-right:0}
-.fact b{display:block;font:500 clamp(56px,7vw,112px)/.9 var(--d);letter-spacing:-.05em;margin:22px 0 14px}
-.fact span{font-size:15px;color:var(--soft);display:block;max-width:22ch}
-
-/* programs */
-.prog{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
-.prog__c{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
-.prog__v{position:relative;aspect-ratio:16/10;overflow:hidden}
-.prog__c:first-child .prog__v{aspect-ratio:auto;flex:1;min-height:420px}
-.prog__v>div{position:absolute;inset:0;transition:transform 1s var(--ease)}
-.prog__c:hover .prog__v>div{transform:scale(1.04)}
-.prog__b{padding:24px 26px 28px;display:grid;gap:10px}
-.prog__b h3{font:500 clamp(24px,2.2vw,32px)/1.1 var(--d);letter-spacing:-.025em;margin:0}
-.prog__b p{margin:0;color:var(--soft);font-size:15px}
-.prog__col{display:grid;gap:16px}
-.v1{background:#1F3BFF}.v1 i{position:absolute;inset:auto 8% 10% auto;font:500 clamp(120px,16vw,240px)/1 var(--d);color:#fff;letter-spacing:-.06em;font-style:normal}
-.v1 u{position:absolute;left:8%;top:12%;text-decoration:none;font:500 13px var(--m);color:rgba(255,255,255,.75);letter-spacing:.1em;text-transform:uppercase}
-.v2{background:#0C0C0C}.v3{background:#DCDAD3}
-
-/* founder */
-.founder{background:var(--ink);color:#fff;margin-top:clamp(80px,10vw,150px);padding:clamp(80px,10vw,150px) 0}
-.founder .lbl{color:rgba(255,255,255,.55)}
-.fd{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--pad);align-items:end}
-.portrait{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#25262B,#121316);border:1px dashed rgba(255,255,255,.22);display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.45);font:400 13px/1.5 var(--m);padding:24px}
-.fd blockquote{margin:0;font:500 clamp(30px,3.8vw,60px)/1.08 var(--d);letter-spacing:-.035em}
-.fd blockquote::before{content:"\201C";color:#7C8CFF}
-.fd blockquote::after{content:"\201D";color:#7C8CFF}
-.fd__who{display:flex;gap:40px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
-.fd__who strong{display:block;font:500 18px var(--b)}
-.fd__who span{font-size:14px;color:rgba(255,255,255,.6)}
-
-/* insights */
-.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.post{display:grid;gap:16px;padding-top:20px;border-top:1px solid var(--ink)}
-.post__m{display:flex;justify-content:space-between}
-.tag{font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px dashed var(--soft);color:var(--soft)}
-.post h3{font:500 clamp(22px,2vw,28px)/1.15 var(--d);letter-spacing:-.02em;margin:0;transition:color .25s}
-.post:hover h3{color:var(--accent)}
-.post p{margin:0;color:var(--soft);font-size:15px}
-
-/* contact */
-.cta{padding-bottom:clamp(80px,10vw,140px)}
-.cta h2{font:500 clamp(52px,9vw,148px)/.92 var(--d);letter-spacing:-.05em;margin:0 0 clamp(40px,5vw,72px)}
-.cta h2 a{color:var(--accent);border-bottom:.06em solid currentColor}
-.ct{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--pad)}
-.ct__info{display:grid;gap:28px;align-content:start}
-.ct__info div{display:grid;gap:8px}.ct__info strong{font:500 20px var(--b)}
-.ct__info em{font-style:normal;font:400 12px var(--m);color:var(--soft)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input,textarea{width:100%;font:400 16px var(--b);padding:18px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);outline:none;transition:border-color .2s}
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{grid-column:1/-1;min-height:140px;resize:vertical}
-form .btn{grid-column:1/-1;justify-self:start;height:56px;padding:0 28px;font-size:15px;border:0;cursor:pointer}
-
-/* footer */
-footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
-.ft{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--pad)}
-.ft__w{font:500 clamp(40px,6vw,92px)/.92 var(--d);letter-spacing:-.05em}
-.ft__w span{color:#7C8CFF}
-.ft h4{font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 16px}
-.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
-.ft a:hover{color:#A9B4FF}
-.credit{margin-top:clamp(48px,6vw,88px);padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)}
-.credit b{color:#fff;font-weight:500}
-.credit nav{display:flex;flex-wrap:wrap;gap:8px 24px}
-.credit a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv.in{opacity:1;transform:none}
-
-
-/* photo stage */
-.stage__img{position:absolute;inset:0;background:url(shared/img/hero-training.jpg) center 30%/cover;filter:grayscale(1) contrast(1.05);z-index:0}
-.stage__tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.85) 0%,rgba(12,12,12,.35) 55%,rgba(31,59,255,.55) 100%);z-index:1}
-/* clients */
-.cl{margin-top:clamp(80px,10vw,140px)}
-.cl__h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
-.cl__h p{margin:0;font:500 clamp(22px,2vw,28px)/1.2 var(--d);letter-spacing:-.02em;max-width:22ch}
-.cl__g{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}
-.cl__g span{display:grid;place-items:center;text-align:center;height:110px;padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:500 clamp(15px,1.25vw,19px)/1.1 var(--d);letter-spacing:-.01em;color:#3a3a38;transition:background .3s,color .3s}
-.cl__g span:hover{background:var(--ink);color:#fff}
 /* topics */
 .tp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.tp__i{background:var(--paper);border-radius:18px;padding:20px 20px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,color .35s,transform .35s var(--ease)}
-.tp__i:hover{background:var(--accent);color:#fff;transform:translateY(-4px)}
-.tp__i:hover .lbl{color:rgba(255,255,255,.7)}
-.tp__i b{font:500 clamp(20px,1.7vw,26px)/1.1 var(--d);letter-spacing:-.02em}
-.tp__n{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:16px}
-.tp__n p{margin:0;color:var(--soft);max-width:52ch}
-/* founder photo + facts */
-.portrait{background:#222 url(shared/img/vahe-portrait.jpg) center/cover;border:0}
-.founder .sh h2{font-size:clamp(28px,3.4vw,52px)}
+.tp__i{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px 20px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,color .35s,transform .35s var(--ease)}
+.tp__i:hover{background:#fff;color:var(--accent);transform:translateY(-4px)}
+.tp__i:hover .lbl{color:var(--accent)}
+.tp__i b{font:500 clamp(20px,1.7vw,26px)/1.12 var(--d);letter-spacing:-.02em}
+html[lang=hy] .tp__i b{font-size:clamp(17px,1.4vw,21px);letter-spacing:0}
+.tp__n{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:16px}
+.tp__n p{margin:0;color:rgba(255,255,255,.78);max-width:56ch}
+
+/* founder */
+.fd{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--pad);align-items:end}
+.portrait{aspect-ratio:4/5;border-radius:22px;background:#222 url(assets/img/vahe-portrait.jpg) center/cover}
+.fd blockquote{margin:0;font:500 clamp(30px,3.6vw,56px)/1.1 var(--d);letter-spacing:var(--tr2)}
+html[lang=hy] .fd blockquote{font-size:clamp(26px,2.9vw,44px);line-height:1.2}
+.fd blockquote::before{content:"\201C";color:var(--accent2)}.fd blockquote::after{content:"\201D";color:var(--accent2)}
+.fd__who{display:flex;gap:40px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.fd__who strong{display:block;font:500 18px var(--b)}.fd__who span{font-size:14px;color:rgba(255,255,255,.6)}
 .fx{list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;border-top:1px solid rgba(255,255,255,.18)}
 .fx li{padding:24px 0 28px;border-bottom:1px solid rgba(255,255,255,.12)}
 .fx b{display:block;font:500 clamp(36px,3.8vw,56px)/1 var(--d);letter-spacing:-.04em;color:#fff;margin-bottom:10px}
-.fx span{color:rgba(255,255,255,.65);font-size:15px;display:block;max-width:30ch}
+.fx span{color:rgba(255,255,255,.66);font-size:15px;display:block;max-width:32ch}
+
 /* results */
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:start}
 .rs ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .rs li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font:500 clamp(19px,1.6vw,23px)/1.25 var(--d);letter-spacing:-.015em}
 .rs li span{font:500 12px var(--m);color:var(--accent)}
-.tm{background:var(--paper);border-radius:22px;padding:clamp(28px,3vw,44px);display:grid;gap:24px}
-.tm p{margin:0;font:400 clamp(18px,1.5vw,21px)/1.5 var(--b)}
+.tm{background:var(--bg);border-radius:22px;padding:clamp(28px,3vw,44px);display:grid;gap:24px;margin:0}
+.tm p{margin:0;font:400 clamp(17px,1.4vw,20px)/1.55 var(--b)}
 .tm cite{font-style:normal;display:flex;gap:14px;align-items:center}
-.tm cite i{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 15px var(--d);font-style:normal}
+.tm cite i{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 15px var(--d);font-style:normal;flex:none}
 .tm cite strong{display:block;font:500 16px var(--b)}.tm cite small{color:var(--soft);font-size:14px}
-/* pricing */
+
+/* packages */
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.pk{background:var(--paper);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.pk{background:var(--white);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:22px}
 .pk--hl{background:var(--ink);color:#fff}.pk--hl .lbl,.pk--hl li{color:rgba(255,255,255,.72)}.pk--hl li{border-color:rgba(255,255,255,.14)}
-.pk h3{font:500 clamp(24px,2vw,30px)/1.08 var(--d);letter-spacing:-.025em;margin:0}
+.pk h3{font:500 clamp(22px,1.9vw,28px)/1.12 var(--d);letter-spacing:-.02em;margin:0}
 .pk__p b{display:block;font:500 clamp(38px,3.4vw,52px)/1 var(--d);letter-spacing:-.04em;margin-top:6px}
 .pk__p s{font:400 14px var(--m);color:var(--soft)}
 .pk__p small{display:block;margin-top:6px;font:400 13px var(--m);color:var(--soft)}
@@ -223,236 +182,236 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 .pk li{padding:10px 0;border-top:1px solid var(--line)}
 .pk .btn{margin-top:auto;justify-content:center;height:52px}
 .pk--hl .btn{background:var(--accent)}
-.pr__note{display:flex;gap:14px;align-items:center;margin-top:20px;font:500 15px var(--b)}
+.pr__note{display:flex;gap:14px;align-items:center;margin-top:22px;font:500 15px var(--b)}
 .pr__note b{background:var(--accent);color:#fff;border-radius:999px;padding:6px 12px;font:500 13px var(--m)}
-@media (max-width:1080px){.cl__g{grid-template-columns:repeat(3,1fr)}.tp{grid-template-columns:1fr 1fr}.fx{grid-template-columns:1fr 1fr}.rs,.pr{grid-template-columns:1fr}.tp__n{flex-direction:column;align-items:start}}
-@media (max-width:640px){.cl__g{grid-template-columns:1fr 1fr}.cl__g span{height:80px}.tp__i{min-height:110px}.fx{grid-template-columns:1fr}.cl__h{flex-direction:column;align-items:start}}
 
-@media (max-width:1080px){
-  .nav,.lang,.hd__r .btn{display:none}.burger{display:inline-flex}
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{display:grid;gap:16px;align-content:start}
+.post__v{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;filter:grayscale(1);transition:filter .5s}
+.post:hover .post__v{filter:none}
+.post__m{display:flex;justify-content:space-between;align-items:center}
+.tag{font:500 11px var(--m);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px dashed var(--soft);color:var(--soft)}
+.post h3{font:500 clamp(21px,1.9vw,27px)/1.18 var(--d);letter-spacing:-.02em;margin:0;transition:color .25s}
+.post:hover h3{color:var(--accent)}
+.post p{margin:0;color:var(--soft);font-size:15px}
+
+/* contact */
+.cta h2{font:500 clamp(48px,8vw,132px)/.95 var(--d);letter-spacing:var(--tr);margin:0 0 clamp(40px,5vw,72px);max-width:15ch}
+html[lang=hy] .cta h2{font-size:clamp(38px,6vw,96px);line-height:1.05}
+.ct{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--pad)}
+.ct__info{display:grid;gap:26px;align-content:start}
+.ct__info div{display:grid;gap:8px}.ct__info strong{font:500 21px var(--b)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,textarea{width:100%;font:400 16px var(--b);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;outline:none;transition:border-color .2s,background .2s}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.7)}
+input:focus,textarea:focus{border-color:#fff;background:rgba(255,255,255,.16)}
+textarea{grid-column:1/-1;min-height:130px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start;height:56px;padding:0 28px;font-size:15px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--pad)}
+.ft__w{font:500 clamp(40px,6vw,92px)/.92 'Inter Tight',sans-serif;letter-spacing:-.05em}
+.ft__w span{color:var(--accent2)}
+.ft h4{font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 16px}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.ft a:hover{color:var(--accent3)}
+.credit{margin-top:clamp(48px,6vw,88px);padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)}
+.credit b{color:#fff;font-weight:500}
+.credit nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.credit a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1280px){.sx{display:none}}
+@media (max-width:1120px){
+  .nav,.hd__r>.btn{display:none}.burger{display:inline-flex}
+  .lg{grid-template-columns:repeat(4,1fr)}
   .svc__i{grid-template-columns:1fr 56px;gap:12px 20px}
   .svc__i .lbl{grid-column:1/-1}.svc__i p{grid-column:1}.svc__arr{grid-row:2/4;grid-column:2}
-  .sect,.ins{grid-template-columns:1fr}.card{min-height:300px}
-  .facts{grid-template-columns:1fr 1fr}.fact{padding:24px 16px 28px 0}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}.fact:nth-child(n+3){padding-left:0}
-  .prog,.fd,.ct,.ft{grid-template-columns:1fr}
+  .tp{grid-template-columns:1fr 1fr}
+  .fx{grid-template-columns:1fr 1fr}
+  .rs,.pr,.fd,.ct,.ft,.ins{grid-template-columns:1fr}
   .portrait{max-width:420px}
-  .mnav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:24px var(--pad);transform:translateY(-100%);transition:transform .6s var(--ease)}
+  .tp__n{flex-direction:column;align-items:start}
+  .mnav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:24px var(--pad);transform:translateY(-100%);transition:transform .6s var(--ease);overflow-y:auto}
   .mnav.open{transform:none}
   .mnav__top{display:flex;justify-content:space-between;align-items:center;height:48px}
   .mnav__top button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:22px;cursor:pointer}
-  .mnav nav{display:grid;gap:6px;margin-top:48px}
-  .mnav nav a{font:500 44px/1.1 var(--d);letter-spacing:-.035em}
+  .mnav nav{display:grid;gap:4px;margin-top:36px}
+  .mnav nav a{display:flex;gap:14px;align-items:baseline;font:500 34px/1.15 var(--d);letter-spacing:-.03em}
+  .mnav nav a small{font:500 12px var(--m);color:var(--accent2)}
+  .mnav .lang{margin-top:28px;align-self:flex-start;border-color:rgba(255,255,255,.3)}
+  .mnav .lang a{color:rgba(255,255,255,.7)}.mnav .lang a.on{background:#fff;color:var(--ink)}
   .mnav .btn{margin-top:auto;background:var(--accent);justify-content:center;height:56px}
 }
-@media (max-width:640px){
+@media (max-width:700px){
+  .hd__r>.lang{display:none}
   .hero__row{grid-template-columns:1fr}.hero__meta{justify-content:flex-start}
-  .sh{grid-template-columns:1fr;gap:16px}
+  .sh,.intro{grid-template-columns:1fr;gap:14px}
   .stage{border-radius:20px}
+  .stage__amp{font-size:300px;right:-30px;bottom:auto;top:20px;opacity:.55}
   .hd{height:64px}.logo{font-size:18px}
+  .lg{grid-template-columns:repeat(3,1fr)}.lg__i{height:92px;padding:14px}.lg__i img{max-height:44px}
+  .lg__note{flex-direction:column}
+  .tp__i{min-height:110px}
+  .fx{grid-template-columns:1fr}
+  .portrait{aspect-ratio:4/4}
   form{grid-template-columns:1fr}
   .fd__who{flex-direction:column;gap:14px}
   .ribbon{font-size:11px}
-  .stage__amp{font-size:300px;right:-30px;bottom:auto;top:20px;opacity:.55}
-  .shape{width:130px;height:130px;right:-20px;top:-20px}
-  .card{min-height:240px}
-  .portrait{aspect-ratio:16/10}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="ribbon"><b>Redesign concept</b> by Eduard Khachatryan · not the official website of Ayvazyan &amp; Partners</div>
+<div class="ribbon"><b>Վերադիզայնի կոնցեպտ</b> Էդուարդ Խաչատրյանի կողմից · Ayvazyan &amp; Partners-ի պաշտոնական կայքը չէ</div>
 
 <header id="top"><div class="wrap hd">
   <a class="logo" href="#top">Ayvazyan <span class="amp">&amp;</span> Partners</a>
-  <nav class="nav"><a href="#stay">STAY program</a><a href="#topics">Topics</a><a href="#founder">Founder</a><a href="#pricing">Pricing</a><a href="#insights">Insights</a></nav>
+  <nav class="nav" id="nav"><a href="#clients">Հաճախորդներ</a><a href="#stay">STAY ծրագիր</a><a href="#topics">Թեմաներ</a><a href="#founder">Հիմնադիր</a><a href="#packages">Փաթեթներ</a><a href="#contact">Կապ</a></nav>
   <div class="hd__r">
-    <span class="lang"><b>EN</b> / ՀՅ / RU</span>
-    <a class="btn" href="#contact">Free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="lang"><a href="" class="on" hreflang="hy">ՀՅ</a><a href="ru/" hreflang="ru">RU</a><a href="en/" hreflang="en">EN</a></div>
+    <a class="btn" href="#contact">Անվճար խորհրդատվություն <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <button class="burger" aria-label="Menu" data-menu><span></span></button>
   </div>
 </div></header>
 
 <div class="mnav" id="mnav">
-  <div class="mnav__top"><span class="logo">Ayvazyan <span style="color:#7C8CFF">&amp;</span> Partners</span><button data-close aria-label="Close">×</button></div>
-  <nav><a href="#stay">STAY program</a><a href="#topics">Topics</a><a href="#founder">Founder</a><a href="#pricing">Pricing</a><a href="#insights">Insights</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Free consultation</a>
+  <div class="mnav__top"><span class="logo">Ayvazyan <span style="color:var(--accent2)">&amp;</span> Partners</span><button data-close aria-label="Close">×</button></div>
+  <nav><a href="#clients"><small>01</small>Հաճախորդներ</a><a href="#stay"><small>02</small>STAY ծրագիր</a><a href="#topics"><small>03</small>Թեմաներ</a><a href="#founder"><small>04</small>Հիմնադիր</a><a href="#results"><small>05</small>Արդյունքներ</a><a href="#packages"><small>06</small>Փաթեթներ</a><a href="#insights"><small>07</small>Բլոգ</a><a href="#contact"><small>08</small>Կապ</a></nav>
+  <div class="lang"><a href="" class="on" hreflang="hy">ՀՅ</a><a href="ru/" hreflang="ru">RU</a><a href="en/" hreflang="en">EN</a></div>
+  <a class="btn" href="#contact">Անվճար խորհրդատվություն</a>
 </div>
 
+<nav class="sx" id="sx" aria-label="Sections">
+  <a href="#clients"><span>01 · Հաճախորդներ</span><i></i></a><a href="#stay"><span>02 · STAY ծրագիր</span><i></i></a><a href="#topics"><span>03 · Թեմաներ</span><i></i></a><a href="#founder"><span>04 · Հիմնադիր</span><i></i></a><a href="#results"><span>05 · Արդյունքներ</span><i></i></a><a href="#packages"><span>06 · Փաթեթներ</span><i></i></a><a href="#insights"><span>07 · Բլոգ</span><i></i></a><a href="#contact"><span>08 · Կապ</span><i></i></a>
+</nav>
+
 <main>
-<section class="hero wrap">
-  <span class="lbl rv">Sales · Management · Corporate training — Yerevan</span>
-  <h1 class="rv" style="margin-top:24px">Business is a relationship <em>between people.</em></h1>
+<section class="wrap hero band--paper" data-tone="light">
+  <span class="lbl rv">Վաճառք · Կառավարում · Կորպորատիվ դասընթացներ — Երևան</span>
+  <h1 class="rv">Բիզնեսը մարդկանց <em>միջև հարաբերություն է։</em></h1>
   <div class="hero__row">
-    <p class="rv">With STAY, your company gets a business trainer and a business advisor all year round, on site or online.</p>
+    <div class="rv"><p>STAY ծրագրի շնորհիվ Դուք ունենում եք բիզնես թրեյներ և բիզնես խորհրդատու ամբողջ տարին՝ այցերով կամ առցանց։</p><a class="btn" href="#contact">Անվճար խորհրդատվություն <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="hero__meta rv">
-      <div><span class="lbl">Clients</span><strong>Grohe, Henkel, Colgate…</strong></div>
-      <div><span class="lbl">Based in</span><strong>Yerevan, Armenia</strong></div>
+      <div><span class="lbl">Մեզ վստահել են</span><strong>Grohe, Henkel, Colgate…</strong></div>
+      <div><span class="lbl">Գրասենյակ</span><strong>Երևան, Հայաստան</strong></div>
     </div>
   </div>
   <div class="stage rv">
     <div class="stage__img"></div><div class="stage__tint"></div>
     <svg class="stage__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text><textPath href="#c">Staff · Training · All year · STAY ·&#160;</textPath></text><circle cx="100" cy="100" r="6" fill="#fff"/></svg>
     <div class="stage__amp" aria-hidden="true">&amp;</div>
-    <div class="stage__cap"><span class="lbl">Vahe Rober Ayvazyan, founder</span><p>Over one million minutes of sales and management courses delivered.</p></div>
+    <div class="stage__cap"><span class="lbl">Վահե Ռոբեր Այվազյան, հիմնադիր</span><p>Ավելի քան 1 մլն րոպե վաճառքի և կառավարման դասընթաց։</p></div>
   </div>
 </section>
 
-<section class="wrap cl" style="padding-top:0">
-  <div class="cl__h"><span class="lbl rv">(01) They already trust us</span><p class="rv">International brands and Armenian leaders.</p></div>
-  <div class="cl__g rv">
-    <span>Grohe</span><span>Henkel</span><span>Colgate</span><span>Mitsubishi</span><span>Bacardi</span><span>Philip Morris International</span>
-    <span>Ameriabank</span><span>Nairi Insurance</span><span>Armenia Wine</span><span>Crown Chemical</span><span>Betek</span><span>ARM Construct</span>
-  </div>
-</section>
+<section class="band band--white" id="clients" data-tone="light"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>01</b><span class="lbl">Հաճախորդներ</span></div><div class="sh__t"><h2>Մեզ արդեն վստահել են</h2><p>Միջազգային բրենդներ և հայկական առաջատար ընկերություններ, որոնց թիմերի հետ աշխատել ենք։</p></div></div>
+  <div class="lg rv"><div class="lg__i"><img src="assets/img/clients/grohe.png" alt="Grohe"></div><div class="lg__i"><img src="assets/img/clients/henkel.png" alt="Henkel"></div><div class="lg__i"><img src="assets/img/clients/colgate.png" alt="Colgate"></div><div class="lg__i"><img src="assets/img/clients/mitsubishi.png" alt="Mitsubishi"></div><div class="lg__i"><img src="assets/img/clients/bacardi.png" alt="Bacardi"></div><div class="lg__i"><img src="assets/img/clients/philip-morris.png" alt="Philip Morris International"></div><div class="lg__i"><img src="assets/img/clients/ameriabank.png" alt="Ameriabank"></div><div class="lg__i"><img src="assets/img/clients/nairi.png" alt="Nairi Insurance"></div><div class="lg__i"><img src="assets/img/clients/armenia-wine.png" alt="Armenia Wine"></div><div class="lg__i"><img src="assets/img/clients/tesla.png" alt="Tesla"></div><div class="lg__i"><img src="assets/img/clients/crown-chemical.png" alt="Crown Chemical"></div><div class="lg__i"><img src="assets/img/clients/betek.png" alt="Betek"></div><div class="lg__i"><img src="assets/img/clients/arm-construct.png" alt="ARM Construct"></div><div class="lg__i"><img src="assets/img/clients/arge.png" alt="ARGE"></div><div class="lg__i"><img src="assets/img/clients/ml-mining.png" alt="ML Mining"></div><div class="lg__i"><img src="assets/img/clients/smart-solutions.png" alt="Smart Solutions"></div><div class="lg__i"><img src="assets/img/clients/mix-group.png" alt="Mix Group"></div><div class="lg__i"><img src="assets/img/clients/semur.png" alt="Semur"></div><div class="lg__i"><img src="assets/img/clients/lia-ceramics.png" alt="Lia Ceramics"></div><div class="lg__i"><img src="assets/img/clients/daroink.png" alt="Daroink"></div><div class="lg__i"><img src="assets/img/clients/max-kar.png" alt="Max-Kar"></div><div class="lg__i"><img src="assets/img/clients/onsel.png" alt="Onsel"></div><div class="lg__i"><img src="assets/img/clients/map-company.png" alt="MAP Company"></div><div class="lg__i"><img src="assets/img/clients/shield-4.png" alt="Client logo"></div><div class="lg__i"><img src="assets/img/clients/green-a.png" alt="Client logo"></div></div>
+  <div class="lg__note rv"><span>Լոգոները վերցված են ընկերության գործող կայքից։</span><span class="lbl">Ցանկը կհաստատի ընկերությունը</span></div>
+</div></section>
 
-<section class="wrap intro" id="stay">
-  <div class="sh"><span class="lbl rv">(02) STAY program</span>
-  <p class="rv">STAY — Staff &amp; Training All Year. <span>A business trainer and a business advisor for your company for the whole year, through regular visits or online.</span></p></div>
+<section class="band band--paper" id="stay" data-tone="light"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>02</b><span class="lbl">STAY ծրագիր</span></div><div class="sh__t"><h2>STAY — Staff &amp; Training All Year</h2><p>Բիզնես թրեյներ և բիզնես խորհրդատու Ձեր ընկերության համար՝ ամբողջ տարին։</p></div></div>
+  <div class="intro rv"><div class="pills"><span>12 ամիս</span><span>Այցեր</span><span>Առցանց</span></div><p>Ծառայությունն իրականացվում է պարբերաբար այցերի կամ առցանց միջոցով։ <span>Ահա թե ինչ է ներառում STAY ծրագիրը։</span></p></div>
   <div class="svc">
-    <a class="svc__i rv" href="#contact"><span class="lbl">01</span><h3>Monthly business courses</h3><p>Regular courses for your team, planned around the goals of the year.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="svc__i rv" href="#contact"><span class="lbl">02</span><h3>Motivation &amp; pay systems</h3><p>Motivation systems and pay mechanisms that reward results.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="svc__i rv" href="#contact"><span class="lbl">03</span><h3>Sales &amp; marketing consulting</h3><p>Advice on how you sell, price and promote, from strategy to the sales floor.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="svc__i rv" href="#contact"><span class="lbl">04</span><h3>Management &amp; growth consulting</h3><p>Structure, processes and decisions that let the business grow.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="svc__i rv" href="#contact"><span class="lbl">05</span><h3>Coaching for the leader</h3><p>Management coaching directly for the head of the company and the leadership team.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="svc__i rv" href="#contact"><span class="lbl">01</span><h3>Ամենամսյա բիզնես դասընթացներ</h3><p>Կանոնավոր դասընթացներ Ձեր թիմի համար՝ տարվա նպատակներին համապատասխան։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">02</span><h3>Մոտիվացիոն համակարգեր</h3><p>Մոտիվացիոն համակարգեր և աշխատավարձի մեխանիզմներ, որոնք խրախուսում են արդյունքը։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">03</span><h3>Վաճառք և մարքեթինգ</h3><p>Խորհրդատվություն վաճառքի և մարքեթինգի ուղղությամբ։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">04</span><h3>Կառավարում և զարգացում</h3><p>Խորհրդատվություն կառավարման և զարգացման ուղղությամբ։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">05</span><h3>Քոուչինգ ղեկավարի համար</h3><p>Կառավարման քոուչինգ անմիջապես ղեկավարի կամ ղեկավարության համար։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
-</section>
+</div></section>
 
-<div class="tick" aria-label="Outcomes"><div class="tick__t">
-  <span>Business growth</span><span>Higher sales &amp; profit</span><span>Motivated staff</span><span>New service standards</span><span>Team work</span>
-  <span>Business growth</span><span>Higher sales &amp; profit</span><span>Motivated staff</span><span>New service standards</span><span>Team work</span>
-</div></div>
+<div class="tick" aria-hidden="true"><div class="tick__t"><span>Բիզնեսի աճ</span><span>Վաճառքի աճ</span><span>Մոտիվացված կադրեր</span><span>Սպասարկման ստանդարտներ</span><span>Թիմային աշխատանք</span><span>Բիզնեսի աճ</span><span>Վաճառքի աճ</span><span>Մոտիվացված կադրեր</span><span>Սպասարկման ստանդարտներ</span><span>Թիմային աշխատանք</span></div></div>
 
-<section class="wrap" id="topics">
-  <div class="sh"><span class="lbl rv">(03) Training topics</span><h2 class="rv">Ten topics. Built around your company.</h2></div>
-  <div class="tp">
-    <div class="tp__i rv"><span class="lbl">01</span><b>Sales</b></div>
-    <div class="tp__i rv"><span class="lbl">02</span><b>Customer service</b></div>
-    <div class="tp__i rv"><span class="lbl">03</span><b>Business communication</b></div>
-    <div class="tp__i rv"><span class="lbl">04</span><b>Business negotiations</b></div>
-    <div class="tp__i rv"><span class="lbl">05</span><b>Speech &amp; gestures</b></div>
-    <div class="tp__i rv"><span class="lbl">06</span><b>Marketing</b></div>
-    <div class="tp__i rv"><span class="lbl">07</span><b>Motivation</b></div>
-    <div class="tp__i rv"><span class="lbl">08</span><b>Team building</b></div>
-    <div class="tp__i rv"><span class="lbl">09</span><b>Leadership</b></div>
-    <div class="tp__i rv"><span class="lbl">10</span><b>Self-management</b></div>
-  </div>
-  <div class="tp__n rv"><p>Each topic is made of many subtopics. We choose them together and fit them to the goals of your organisation.</p><a class="btn" href="#contact">Call for details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</section>
+<section class="band band--blue" id="topics" data-tone="dark"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>03</b><span class="lbl">Թեմաներ</span></div><div class="sh__t"><h2>Տասը թեմա՝ հարմարեցված Ձեր ընկերությանը</h2><p>Ինչ թեմաներով են STAY դասընթացները։</p></div></div>
+  <div class="tp"><div class="tp__i rv"><span class="lbl">01</span><b>Վաճառք</b></div><div class="tp__i rv"><span class="lbl">02</span><b>Սպասարկում</b></div><div class="tp__i rv"><span class="lbl">03</span><b>Գործարար հաղորդակցություն</b></div><div class="tp__i rv"><span class="lbl">04</span><b>Գործարար բանակցություններ</b></div><div class="tp__i rv"><span class="lbl">05</span><b>Խոսք և ժեստեր</b></div><div class="tp__i rv"><span class="lbl">06</span><b>Մարքեթինգ</b></div><div class="tp__i rv"><span class="lbl">07</span><b>Մոտիվացիա</b></div><div class="tp__i rv"><span class="lbl">08</span><b>Թիմբիլդինգ</b></div><div class="tp__i rv"><span class="lbl">09</span><b>Առաջնորդություն</b></div><div class="tp__i rv"><span class="lbl">10</span><b>Անձնակազմի կառավարում</b></div></div>
+  <div class="tp__n rv"><p>Յուրաքանչյուր թեմա բաղկացած է բազում ենթաթեմաներից, որոնք կարող ենք միասին որոշել և հարմարեցնել Ձեր կազմակերպության նպատակներին։</p><a class="btn btn--w" href="tel:+37499581919">Մանրամասների համար զանգահարել <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
 
-<section class="founder" id="founder"><div class="wrap">
-  <div class="sh" style="margin-bottom:clamp(40px,5vw,64px)"><span class="lbl rv">(04) Founder</span><h2 class="rv" style="color:#fff">Why Vahe Rober Ayvazyan is one of the most in-demand business experts and trainers.</h2></div>
+<section class="band band--ink" id="founder" data-tone="dark"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>04</b><span class="lbl">Հիմնադիր</span></div><div class="sh__t"><h2>Ինչո՞ւ են Վահե Ռոբեր Այվազյանին համարում ժամանակի ամենապահանջված բիզնես փորձագետն ու թրեյները</h2></div></div>
   <div class="fd">
     <div class="portrait rv" role="img" aria-label="Vahe Rober Ayvazyan"></div>
     <div class="rv">
-      <blockquote>The sales, the marketing and the business in general are relations between man and man.</blockquote>
-      <div class="fd__who"><div><strong>Vahe Rober Ayvazyan</strong><span>Founder, Ayvazyan &amp; Partners</span></div><div><strong>MBA program lecturer</strong><span>Business and sales trainer</span></div></div>
+      <blockquote>Վաճառքը, մարքեթինգը և ընդհանրապես բիզնեսը մարդու և մարդու միջև հարաբերություններ են։</blockquote>
+      <div class="fd__who"><div><strong>Վահե Ռոբեր Այվազյան</strong><span>Ayvazyan &amp; Partners-ի հիմնադիր</span></div><div><strong>MBA ծրագրի դասախոս</strong><span>Բիզնես և վաճառքի թրեյներ</span></div></div>
     </div>
   </div>
-  <ul class="fx">
-    <li class="rv"><b>1M+</b><span>Minutes of sales and management courses delivered.</span></li>
-    <li class="rv"><b>20 yrs</b><span>In executive roles at Armenian and international consulting companies.</span></li>
-    <li class="rv"><b>30+</b><span>Economic models and laws of sales, negotiation and management developed.</span></li>
-    <li class="rv"><b>#1</b><span>In sales, and author of the APSS certification courses.</span></li>
-    <li class="rv"><b>5+</b><span>Countries where his courses are in demand: UAE, Russia, Belarus, Georgia, Iran and more.</span></li>
-    <li class="rv"><b>A&amp;P</b><span>Founded Ayvazyan &amp; Partners, YAMS Business Academy, hotels and restaurants.</span></li>
-  </ul>
+  <ul class="fx"><li class="rv"><b>1 մլն+</b><span>րոպե վաճառքի և կառավարման դասընթաց։</span></li><li class="rv"><b>20-ից</b><span>տարեկանից ղեկավար պաշտոններ ՀՀ և արտերկրի խորհրդատվական ընկերություններում։</span></li><li class="rv"><b>30+</b><span>վաճառքի, բանակցության և կառավարման տնտեսագիտական մոդել և օրենք։</span></li><li class="rv"><b>#1</b><span>վաճառքում և APSS սերտիֆիկացման կուրսերի հեղինակը։</span></li><li class="rv"><b>5+</b><span>երկիր, որտեղ պահանջված են նրա դասընթացները՝ ԱՄԷ, Ռուսաստան, Բելառուս, Վրաստան, Իրան և այլն։</span></li><li class="rv"><b>A&amp;P</b><span>Հիմնել է Ayvazyan &amp; Partners-ը, YAMS բիզնես ակադեմիան, հյուրանոցներ և ռեստորաններ։</span></li></ul>
 </div></section>
 
-<section class="wrap" id="results">
-  <div class="sh"><span class="lbl rv">(05) Results</span><h2 class="rv">Fast answers to sales, marketing, management and motivation problems.</h2></div>
+<section class="band band--white" id="results" data-tone="light"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>05</b><span class="lbl">Արդյունքներ</span></div><div class="sh__t"><h2>Ի՞նչ կունենաք ծառայության արդյունքում</h2><p>Վաճառքի, մարքեթինգի, կառավարման և մոտիվացիոն խնդիրների արագ արձագանք և ժամանակակից լուծումներ։</p></div></div>
   <div class="rs">
-    <ul class="rv">
-      <li><span>01</span>Business development and growth</li>
-      <li><span>02</span>Effective management and motivation</li>
-      <li><span>03</span>Sales growth and higher profit</li>
-      <li><span>04</span>Retrained, motivated staff</li>
-      <li><span>05</span>Modern sales and marketing solutions</li>
-      <li><span>06</span>New service standards</li>
-      <li><span>07</span>Coordinated team work</li>
-    </ul>
-    <figure class="tm rv" style="margin:0">
-      <span class="lbl">Why clients trust us</span>
-      <p>“Working with Ayvazyan &amp; Partners, we found our competitive advantages and built on them with great success. Together we made structural changes, developed our pricing and assortment policy, ran promotions and more. The team is very motivated and fast, and Vahe Rober Ayvazyan is a professional and reliable partner.”</p>
-      <cite><i>N</i><span><strong>G. Nushikyan</strong><small>President, Nushikyan Association</small></span></cite>
+    <ul class="rv"><li><span>01</span>Բիզնեսի զարգացում և աճ</li><li><span>02</span>Կառավարման և մոտիվացիոն արդյունավետ լուծումներ</li><li><span>03</span>Վաճառքի աճ և շահույթի մեծացում</li><li><span>04</span>Վերապատրաստված և մոտիվացված կադրեր</li><li><span>05</span>Ժամանակակից լուծումներ վաճառքում և մարքեթինգում</li><li><span>06</span>Սպասարկման նորագույն ստանդարտներ</li><li><span>07</span>Թիմային և համակարգված աշխատանք</li></ul>
+    <figure class="tm rv">
+      <span class="lbl">Ինչո՞ւ են վստահում մեզ</span>
+      <p>«Ayvazyan &amp; Partners» ընկերության հետ համագործակցելու ընթացքում գտանք մեր մրցակցային առավելությունները և, շեշտը դնելով դրանց վրա, գրանցեցինք մեծ հաջողություններ։ Միասին իրականացրեցինք կառուցվածքային փոփոխություններ, մշակեցինք գնային և ապրանքային քաղաքականություն, իրականացրեցինք ակցիաներ և այլն։ «Ayvazyan &amp; Partners» թիմը շատ մոտիվացված է և արագ, իսկ Վահե Ռոբեր Այվազյանը պրոֆեսիոնալ և վստահելի գործընկեր է։</p>
+      <cite><i>N</i><span><strong>Գ. Նուշիկյան</strong><small>Նախագահ, «Նուշիկյան Ասոցիացիա» ՍՊԸ</small></span></cite>
     </figure>
   </div>
-</section>
+</div></section>
 
-<section class="wrap" id="pricing">
-  <div class="sh"><span class="lbl rv">(06) Packages</span><h2 class="rv">Choose your package and grow the business today.</h2></div>
-  <div class="pr">
-    <div class="pk rv">
-      <span class="lbl">One-time</span><h3>STAY Express consulting</h3>
-      <div class="pk__p"><s>1,000,000 AMD</s><b>490,000</b><small>AMD · one meeting</small></div>
-      <ul><li>Meeting at your office or ours</li><li>Business development, management, marketing and sales advice</li><li>Ready solutions for a specific problem or goal</li><li>Also available online</li></ul>
-      <a class="btn" href="#contact">Choose</a>
-    </div>
-    <div class="pk rv">
-      <span class="lbl">Monthly</span><h3>STAY Leadership coaching &amp; courses</h3>
-      <div class="pk__p"><s>1,350,000 AMD</s><b>950,000</b><small>AMD · per month</small></div>
-      <ul><li>2–4 meetings per month</li><li>Study of your team, business, product and market</li><li>Coaching and advice for the leader</li><li>Business courses, sales and marketing consulting</li><li>Also available online</li></ul>
-      <a class="btn" href="#contact">Choose</a>
-    </div>
-    <div class="pk pk--hl rv">
-      <span class="lbl">Monthly · full program</span><h3>STAY Management &amp; business development</h3>
-      <div class="pk__p"><s>8,500,000 AMD</s><b>5,950,000</b><small>AMD · per month</small></div>
-      <ul><li>2 business courses per month</li><li>Team, business, product, competitor and market study</li><li>Coaching for the leader, presence at key meetings</li><li>Business managed and developed by the A&amp;P team</li><li>Structure, pay, pricing, marketing and crisis planning</li></ul>
-      <a class="btn" href="#contact">Choose</a>
-    </div>
-  </div>
-  <div class="pr__note rv"><b>−30%</b>With a one-year contract.</div>
-</section>
+<section class="band band--paper" id="packages" data-tone="light"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>06</b><span class="lbl">Փաթեթներ</span></div><div class="sh__t"><h2>Ընտրե՛ք Ձեր փաթեթը և զարգացրե՛ք բիզնեսը հենց այսօր</h2><p>Երեք ձևաչափ՝ մեկանգամյա խորհրդատվությունից մինչև բիզնեսի ամբողջական զարգացում։</p></div></div>
+  <div class="pr"><div class="pk rv"><span class="lbl">Մեկանգամյա</span><h3>STAY Էքսպրես խորհրդատվություն</h3><div class="pk__p"><s>1,000,000 դրամ</s><b>490,000</b><small>դրամ · 1 անգամ</small></div><ul><li>Հանդիպում Ձեր կամ Ayvazyan &amp; Partners-ի գրասենյակում</li><li>Բիզնեսի զարգացման, կառավարման, մարքեթինգի և վաճառքի խորհրդատվություն</li><li>Լուծումներ յուրաքանչյուր բիզնես խնդրի կամ նպատակի համար</li><li>Նաև առցանց</li></ul><a class="btn" href="#contact">Ընտրել</a></div><div class="pk rv"><span class="lbl">Ամսական</span><h3>STAY Ղեկավարման քոուչինգ և բիզնես դասընթացներ</h3><div class="pk__p"><s>1,350,000 դրամ</s><b>950,000</b><small>դրամ · ամսական</small></div><ul><li>Ամսական 2–4 հանդիպում</li><li>Թիմի, բիզնեսի, պրոդուկտի և շուկայի ուսումնասիրություն</li><li>Քոուչինգ և խորհրդատվություն ղեկավարի համար</li><li>Բիզնես դասընթացներ, վաճառքի և մարքեթինգի խորհրդատվություն</li><li>Նաև առցանց</li></ul><a class="btn" href="#contact">Ընտրել</a></div><div class="pk pk--hl rv"><span class="lbl">Ամսական · ամբողջական</span><h3>STAY Կառավարում և բիզնեսի զարգացում</h3><div class="pk__p"><s>8,500,000 դրամ</s><b>5,950,000</b><small>դրամ · ամսական</small></div><ul><li>Ամսական 2 բիզնես դասընթաց</li><li>Թիմի, պրոդուկտի, մրցակիցների և շուկայի ուսումնասիրություն</li><li>Քոուչինգ ղեկավարի համար, մասնակցություն կարևոր ժողովներին</li><li>Բիզնեսի կառավարում և զարգացում A&amp;P թիմի կողմից</li><li>Կառուցվածք, աշխատավարձ, գնային քաղաքականություն, մարքեթինգ</li></ul><a class="btn" href="#contact">Ընտրել</a></div></div>
+  <div class="pr__note rv"><b>−30%</b>զեղչը գործում է մեկ տարվա պայմանագրի դեպքում։</div>
+</div></section>
 
-<section class="wrap" id="insights">
-  <div class="sh"><span class="lbl rv">(07) Insights</span><h2 class="rv">Notes on selling, managing and teaching.</h2></div>
-  <div class="ins">
-    <a class="post rv" href="#insights"><div class="post__m"><span class="lbl">Sales</span><span class="tag">Sample article</span></div><h3>Why selling is a relationship, not a script</h3><p>What changes when a sales team stops pushing products and starts understanding people.</p></a>
-    <a class="post rv" href="#insights"><div class="post__m"><span class="lbl">Motivation</span><span class="tag">Sample article</span></div><h3>Pay that motivates: building a fair bonus system</h3><p>How pay mechanisms change behaviour on the sales floor.</p></a>
-    <a class="post rv" href="#insights"><div class="post__m"><span class="lbl">Training</span><span class="tag">Sample article</span></div><h3>Training all year instead of once a year</h3><p>Why one seminar is not enough, and what a year-long program changes.</p></a>
-  </div>
-</section>
+<section class="band band--white" id="insights" data-tone="light"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>07</b><span class="lbl">Բլոգ</span></div><div class="sh__t"><h2>Նշումներ վաճառքի, կառավարման և ուսուցման մասին</h2><p>Բլոգի բաժնի օրինակ. հոդվածները նմուշներ են։</p></div></div>
+  <div class="ins"><a class="post rv" href="#insights"><div class="post__v" style="background-image:url(assets/img/stay-stage.jpg)"></div><div class="post__m"><span class="lbl">Վաճառք</span><span class="tag">Օրինակ</span></div><h3>Վաճառքը հարաբերություն է, ոչ թե սցենար</h3><p>Ինչ է փոխվում, երբ թիմը դադարում է «վաճառել» և սկսում է հասկանալ մարդկանց։</p></a><a class="post rv" href="#insights"><div class="post__v" style="background-image:url(assets/img/stay-room.jpg)"></div><div class="post__m"><span class="lbl">Մոտիվացիա</span><span class="tag">Օրինակ</span></div><h3>Աշխատավարձ, որը մոտիվացնում է</h3><p>Ինչպես է բոնուսային համակարգը փոխում վաճառողի վարքը։</p></a><a class="post rv" href="#insights"><div class="post__v" style="background-image:url(assets/img/stay-audience.jpg)"></div><div class="post__m"><span class="lbl">Ուսուցում</span><span class="tag">Օրինակ</span></div><h3>Ամբողջ տարի, ոչ թե մեկ սեմինար</h3><p>Ինչու մեկօրյա դասընթացը բավարար չէ, և ինչ է փոխում տարեկան ծրագիրը։</p></a></div>
+</div></section>
 
-<section class="wrap cta" id="contact">
-  <span class="lbl rv">(08) Free consultation</span>
-  <h2 class="rv" style="margin-top:24px">Book a call with <a href="tel:+37499581919">Vahe.</a></h2>
+<section class="band band--blue" id="contact" data-tone="dark"><div class="wrap">
+  <div class="sh rv"><div class="sh__n"><b>08</b><span class="lbl">Կապ</span></div><div class="sh__t"><p>Պատվիրե՛ք զանգ անմիջապես Վահե Ռոբեր Այվազյանի հետ։</p></div></div>
+  <div class="cta"><h2 class="rv">Դիմե՛ք անվճար խորհրդատվության համար</h2></div>
   <div class="ct">
     <div class="ct__info rv">
-      <div><span class="lbl">Phone</span><strong><a href="tel:+37499581919">+374 99 58 19 19</a></strong></div>
-      <div><span class="lbl">Email</span><strong><a href="mailto:info@ayvazyanandpartners.com">info@ayvazyanandpartners.com</a></strong></div>
-      <div><span class="lbl">Office</span><strong>Yerevan, Armenia</strong><em>Exact address to be confirmed by the company</em></div>
+      <div><span class="lbl">Հեռախոս</span><strong><a href="tel:+37499581919">+374 99 58 19 19</a></strong></div>
+      <div><span class="lbl">Էլ. փոստ</span><strong><a href="mailto:info@ayvazyanandpartners.com">info@ayvazyanandpartners.com</a></strong></div>
+      <div><span class="lbl">Գրասենյակ</span><strong>Երևան, Հայաստան</strong></div>
     </div>
-    <form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you, this is a concept form'">
-      <input placeholder="Name *" aria-label="Name"><input placeholder="Organisation *" aria-label="Organisation">
-      <input placeholder="Phone *" type="tel" aria-label="Phone"><input placeholder="Email" type="email" aria-label="Email">
-      <textarea placeholder="What would you like to improve?" aria-label="Message"></textarea>
-      <button class="btn" type="submit">Book a free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <form class="rv" data-thanks="Շնորհակալություն. սա կոնցեպտ ձև է">
+      <input placeholder="Անուն *" aria-label="Անուն"><input placeholder="Կազմակերպություն *" aria-label="Կազմակերպություն">
+      <input placeholder="Հեռախոսահամար *" type="tel" aria-label="Հեռախոսահամար"><input placeholder="Էլ. հասցե" type="email" aria-label="Էլ. հասցե">
+      <textarea placeholder="Ի՞նչ կցանկանայիք բարելավել" aria-label="Ի՞նչ կցանկանայիք բարելավել"></textarea>
+      <button class="btn btn--w" type="submit">Գրանցվել <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
   </div>
-</section>
+</div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="ft">
     <div class="ft__w">Ayvazyan<br><span>&amp;</span> Partners</div>
-    <div><h4>Company</h4><ul><li><a href="#stay">STAY program</a></li><li><a href="#topics">Training topics</a></li><li><a href="#founder">Founder</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#insights">Insights</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="tel:+37499581919">+374 99 58 19 19</a></li><li><a href="mailto:info@ayvazyanandpartners.com">info@ayvazyanandpartners.com</a></li><li>Yerevan, Armenia</li></ul></div>
+    <div><h4>Բաժիններ</h4><ul><li><a href="#clients">Հաճախորդներ</a></li><li><a href="#stay">STAY ծրագիր</a></li><li><a href="#topics">Թեմաներ</a></li><li><a href="#founder">Հիմնադիր</a></li><li><a href="#packages">Փաթեթներ</a></li><li><a href="#insights">Բլոգ</a></li></ul></div>
+    <div><h4>Կապ</h4><ul><li><a href="tel:+37499581919">+374 99 58 19 19</a></li><li><a href="mailto:info@ayvazyanandpartners.com">info@ayvazyanandpartners.com</a></li><li>Երևան, Հայաստան</li></ul></div>
   </div>
   <div class="credit">
-    <span><b>Redesign concept by Eduard Khachatryan.</b> Not the official website of Ayvazyan &amp; Partners. Sample texts are marked.</span>
-    <nav><a href="tel:+37494925544">+374 94 925 544</a><a href="mailto:edkhachatryan.aghvani@gmail.com">edkhachatryan.aghvani@gmail.com</a><a href="#about" data-abx-open>About the designer</a></nav>
+    <span><b>Վերադիզայնի կոնցեպտ՝ Էդուարդ Խաչատրյանի կողմից։</b> Ayvazyan &amp; Partners-ի պաշտոնական կայքը չէ։ Օրինակ տեքստերը նշված են։</span>
+    <nav><a href="tel:+37494925544">+374 94 925 544</a><a href="mailto:edkhachatryan.aghvani@gmail.com">edkhachatryan.aghvani@gmail.com</a><a href="#about" data-abx-open>Դիզայների մասին</a></nav>
   </div>
 </div></footer>
 
 <script>
-const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
 const mn=document.getElementById('mnav');
 document.querySelector('[data-menu]').onclick=()=>mn.classList.add('open');
 mn.querySelectorAll('a,[data-close]').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('open')));
+document.querySelectorAll('form[data-thanks]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('button').textContent=f.dataset.thanks}));
 const rv=document.querySelectorAll('.rv');
 if(navigator.webdriver||!('IntersectionObserver' in window)){rv.forEach(e=>e.classList.add('in'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(e=>io.observe(e))}
+/* active section: side index + header nav */
+const secs=[...document.querySelectorAll('main section[id]')],sx=document.getElementById('sx');
+const mark=()=>{const y=innerHeight*.45;let cur=null;secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s});
+  document.querySelectorAll('.sx a,.nav a').forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id));
+  sx.classList.toggle('dark',!!cur&&cur.dataset.tone==='dark')};
+addEventListener('scroll',mark,{passive:true});mark();
 </script>
-<script src="shared/about.js"></script>
+<script src="assets/about.js"></script>
 </body>
 </html>
