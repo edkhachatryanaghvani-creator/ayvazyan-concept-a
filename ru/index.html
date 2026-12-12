@@ -130,18 +130,26 @@ html[lang=hy] .svc__i h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.01em}
 .svc__arr svg{width:20px;height:20px}
 
 /* ticker */
+.il{position:relative;height:clamp(300px,44vw,640px);background:#111 center/cover no-repeat;overflow:hidden;color:#fff}
+.il::before{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:color;opacity:.22}
+.il::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,0) 35%,rgba(12,12,12,.72))}
+.il .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,4vw,56px)}
+.il .lbl{color:rgba(255,255,255,.7)}
+.il h2{margin-top:12px;font:500 clamp(30px,4.6vw,68px)/1 'Inter Tight',sans-serif;letter-spacing:-.04em;max-width:15ch}
+html[lang=hy] .il h2{letter-spacing:-.02em;font-size:clamp(26px,3.8vw,56px);max-width:20ch}
+.il__src{position:absolute;right:16px;top:14px;z-index:1;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .tick{background:var(--ink);color:#fff;overflow:hidden;padding:26px 0}
 .tick__t{display:flex;gap:56px;width:max-content;animation:tick 36s linear infinite;font:500 clamp(26px,3.2vw,46px)/1 var(--d);letter-spacing:-.03em;white-space:nowrap}
 .tick__t span::after{content:"\2192";color:var(--accent2);margin-left:56px}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* topics */
-.tp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tp__i{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px 20px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,color .35s,transform .35s var(--ease)}
 .tp__i:hover{background:#fff;color:var(--accent);transform:translateY(-4px)}
 .tp__i:hover .lbl{color:var(--accent)}
 .tp__i b{font:500 clamp(20px,1.7vw,26px)/1.12 var(--d);letter-spacing:-.02em}
-html[lang=hy] .tp__i b{font-size:clamp(17px,1.4vw,21px);letter-spacing:0}
+html[lang=hy] .tp__i b{font-size:clamp(16px,1.4vw,21px);letter-spacing:0;overflow-wrap:anywhere;hyphens:auto}
 .tp__n{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:16px}
 .tp__n p{margin:0;color:rgba(255,255,255,.78);max-width:56ch}
 
@@ -231,7 +239,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
   .lg{grid-template-columns:repeat(4,1fr)}
   .svc__i{grid-template-columns:1fr 56px;gap:12px 20px}
   .svc__i .lbl{grid-column:1/-1}.svc__i p{grid-column:1}.svc__arr{grid-row:2/4;grid-column:2}
-  .tp{grid-template-columns:1fr 1fr}
+  .tp{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fx{grid-template-columns:1fr 1fr}
   .rs,.pr,.fd,.ct,.ft,.ins{grid-template-columns:1fr}
   .portrait{max-width:420px}
@@ -323,6 +331,8 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
   </div>
 </div></section>
 
+<section class="il" style="background-image:url(../assets/img/stock/interlude-window.jpg)" aria-label="Обучение персонала круглый год"><span class="il__src">Unsplash</span><div class="wrap"><span class="lbl">STAY</span><h2 class="rv">Обучение персонала круглый год</h2></div></section>
+
 <div class="tick" aria-hidden="true"><div class="tick__t"><span>Рост бизнеса</span><span>Рост продаж</span><span>Мотивированная команда</span><span>Стандарты сервиса</span><span>Командная работа</span><span>Рост бизнеса</span><span>Рост продаж</span><span>Мотивированная команда</span><span>Стандарты сервиса</span><span>Командная работа</span></div></div>
 
 <section class="band band--blue" id="topics" data-tone="dark"><div class="wrap">
@@ -342,6 +352,8 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
   </div>
   <ul class="fx"><li class="rv"><b>1 млн+</b><span>минут тренингов по продажам и управлению.</span></li><li class="rv"><b>С 20 лет</b><span>на руководящих должностях в консалтинговых компаниях Армении и других стран.</span></li><li class="rv"><b>30+</b><span>экономических моделей и законов продаж, переговоров и управления.</span></li><li class="rv"><b>#1</b><span>в продажах и автор сертификационных курсов APSS.</span></li><li class="rv"><b>5+</b><span>стран, где востребованы его тренинги: ОАЭ, Россия, Беларусь, Грузия, Иран и другие.</span></li><li class="rv"><b>A&amp;P</b><span>Основал Ayvazyan &amp; Partners, бизнес-академию YAMS, отели и рестораны.</span></li></ul>
 </div></section>
+
+<section class="il" style="background-image:url(../assets/img/stock/interlude-room.jpg)" aria-label="От обучения — к измеримым результатам"><span class="il__src">Unsplash</span><div class="wrap"><span class="lbl">→ 05</span><h2 class="rv">От обучения — к измеримым результатам</h2></div></section>
 
 <section class="band band--white" id="results" data-tone="light"><div class="wrap">
   <div class="sh rv"><div class="sh__n"><b>05</b><span class="lbl">Результаты</span></div><div class="sh__t"><h2>Что вы получите в результате</h2><p>Быстрая реакция и современные решения задач в продажах, маркетинге, управлении и мотивации.</p></div></div>
@@ -392,7 +404,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
     <div><h4>Контакты</h4><ul><li><a href="tel:+37499581919">+374 99 58 19 19</a></li><li><a href="mailto:info@ayvazyanandpartners.com">info@ayvazyanandpartners.com</a></li><li>Ереван, Армения</li></ul></div>
   </div>
   <div class="credit">
-    <span><b>Концепт редизайна от Эдуарда Хачатряна.</b> Не официальный сайт Ayvazyan &amp; Partners. Тексты-примеры отмечены.</span>
+    <span><b>Концепт редизайна от Эдуарда Хачатряна.</b> Не официальный сайт Ayvazyan &amp; Partners. Тексты-примеры отмечены. Стоковые фото: Unsplash.</span>
     <nav><a href="tel:+37494925544">+374 94 925 544</a><a href="mailto:edkhachatryan.aghvani@gmail.com">edkhachatryan.aghvani@gmail.com</a><a href="#about" data-abx-open>О дизайнере</a></nav>
   </div>
 </div></footer>
