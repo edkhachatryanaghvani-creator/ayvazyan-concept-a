@@ -69,41 +69,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(243,242,238,.88);backdro
 .band--blue{background:var(--accent);color:#fff}
 .band--ink .lbl,.band--blue .lbl{color:rgba(255,255,255,.62)}
 
-/* section head */
-.sh{display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:var(--pad);align-items:start;padding-top:22px;border-top:1px solid currentColor;margin-bottom:clamp(44px,5vw,76px)}
-.sh__n{display:flex;align-items:baseline;gap:14px}
-.sh__n b{font:500 clamp(44px,5vw,76px)/.85 var(--d);letter-spacing:-.05em;color:var(--accent)}
-.band--blue .sh__n b{color:#fff}
-.band--ink .sh__n b{color:var(--accent2)}
+/* section head: one bar, same place and size in every section */
+.sec{display:flex;align-items:baseline;gap:clamp(14px,1.8vw,26px);padding-top:clamp(14px,1.4vw,20px);border-top:2px solid currentColor;margin-bottom:clamp(32px,4vw,56px)}
+.sec b{font:500 clamp(64px,7vw,112px)/.8 var(--d);letter-spacing:-.05em;color:var(--accent)}
+.band--blue .sec b{color:#fff}
+.band--ink .sec b{color:var(--accent2)}
+.sec span{font:500 clamp(22px,2.1vw,32px)/1.1 var(--d);letter-spacing:-.015em}
+.sec i{margin-left:auto;font:500 13px var(--m);font-style:normal;letter-spacing:.06em;color:var(--soft)}
+.band--ink .sec i,.band--blue .sec i{color:rgba(255,255,255,.7)}
+.sh{display:grid;gap:18px;margin-bottom:clamp(44px,5vw,72px)}
 .sh__t{display:grid;gap:18px}
 .sh h2{font:500 clamp(34px,4.6vw,72px)/1.02 var(--d);letter-spacing:var(--tr2);margin:0;max-width:20ch}
 html[lang=hy] .sh h2{font-size:clamp(30px,3.8vw,58px);line-height:1.12}
 .sh p{margin:0;max-width:56ch;color:var(--soft);font-size:17px}
 .band--ink .sh p,.band--blue .sh p{color:rgba(255,255,255,.72)}
-/* 01: centred */
-.sh--center{grid-template-columns:1fr;justify-items:center;text-align:center;border-top:0;padding-top:0}
-.sh--center .sh__n{flex-direction:column;align-items:center;gap:10px}
-.sh--center .sh__t{justify-items:center}.sh--center h2{max-width:16ch}
-/* 02: giant word */
-.sh--giant{grid-template-columns:1fr auto;align-items:end;border-top:0;padding-top:0}
-.sh--giant .sh__n{order:2;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:14px}
+/* body variety (heading block only, never the bar) */
 .sh--giant h2{max-width:none}
 .giant b{display:block;font:600 clamp(120px,19vw,300px)/.78 var(--d);letter-spacing:-.065em;color:var(--accent);margin-left:-.04em}
 .giant small{display:block;font:500 clamp(24px,2.6vw,40px)/1.1 var(--d);letter-spacing:-.02em;margin-top:clamp(14px,1.6vw,24px)}
-/* 05: sticky side column */
-.sh--side{display:block;border-top:0;padding-top:0;margin:0;position:sticky;top:112px}
-.sh--side .sh__n{margin-bottom:clamp(24px,3vw,40px)}
-.sh--side .sh__n b{font-size:clamp(88px,10vw,160px)}
-.sh--side .sh__t{gap:22px}
-/* 06: headline + aside */
-.sh--row{grid-template-columns:1.5fr 1fr;grid-template-areas:"k k" "h a";align-items:end;border-top:0;padding-top:0;row-gap:clamp(20px,2.4vw,32px)}
-.sh--row .sh__n{grid-area:k}.sh--row h2{grid-area:h;max-width:18ch}
+.sh--side{margin:0;position:sticky;top:112px}
+.sh--row{grid-template-columns:1.5fr 1fr;grid-template-areas:"h a";align-items:end;column-gap:var(--pad)}
+.sh--row h2{grid-area:h;max-width:18ch}
+html[lang=hy] .sh--row h2{max-width:26ch}
 .sh__aside{grid-area:a;display:grid;gap:16px;padding-left:24px;border-left:2px solid var(--accent)}
-.sh__pill{display:inline-grid;place-items:center;min-width:56px;height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font:500 15px var(--m)}
-/* 07: outlined number on the right */
-.sh--out{grid-template-columns:3fr 1fr;align-items:end}
-.sh--out .sh__n{order:2;justify-content:flex-end;flex-direction:column;align-items:flex-end;gap:8px}
-.sh--out .sh__n b{font-size:clamp(96px,12vw,190px);color:transparent;-webkit-text-stroke:2px var(--accent)}
+.sh--split{grid-template-columns:1.4fr 1fr;align-items:end;column-gap:var(--pad)}
 
 /* hero */
 .hero{padding-block:clamp(36px,4.5vw,64px) clamp(72px,8vw,120px)}
@@ -279,7 +268,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
   .lg{grid-template-columns:repeat(4,1fr)}
   .hero__grid{grid-template-columns:1fr}.stage{min-height:clamp(360px,64vw,560px)}
   .sh--side{position:static;margin-bottom:clamp(36px,5vw,56px)}
-  .sh--row{grid-template-columns:1fr;grid-template-areas:"k" "h" "a"}
+  .sh--row{grid-template-columns:1fr;grid-template-areas:"h" "a"}
   .mnav .lang a{min-height:44px;min-width:52px}
   .svc__i{grid-template-columns:1fr 56px;gap:12px 20px}
   .svc__i .lbl{grid-column:1/-1}.svc__i p{grid-column:1}.svc__arr{grid-row:2/4;grid-column:2}
@@ -301,14 +290,13 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 }
 @media (max-width:700px){
   .hd__r>.lang{display:none}
-  .sh,.intro{grid-template-columns:1fr;gap:14px}
+  .intro{grid-template-columns:1fr;gap:14px}
+  .sh--split{grid-template-columns:1fr}
+  .sec i{display:none}
   .stage{border-radius:20px}
   .stage__amp{font-size:220px;opacity:.6}
   .stage__cap{right:20px;bottom:150px}
   .stage__ring{width:96px}
-  .sh--giant,.sh--out{grid-template-columns:1fr}
-  .sh--giant .sh__n,.sh--out .sh__n{order:0;align-items:flex-start;padding:0}
-  .sh--center{justify-items:start;text-align:left}.sh--center .sh__n{align-items:flex-start}.sh--center .sh__t{justify-items:start}
   .lg__more{grid-template-columns:1fr;gap:10px}
   .sh__aside{padding-left:16px}
   .hd{height:64px}.logo{font-size:18px}
@@ -374,14 +362,16 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 </section>
 
 <section class="band band--white" id="clients" data-tone="light"><div class="wrap">
-  <div class="sh sh--center rv"><div class="sh__n"><b>01</b><span class="lbl">Clients</span></div><div class="sh__t"><h2>Already trusted by</h2><p>International brands and leading Armenian companies whose teams we have worked with.</p></div></div>
+  <div class="sec rv"><b>01</b><span>Clients</span><i aria-hidden="true">01 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Already trusted by</h2><p>International brands and leading Armenian companies whose teams we have worked with.</p></div></div>
   <div class="lg rv"><div class="lg__i"><img src="../assets/img/clients/grohe.png" width="640" height="272" alt="Grohe" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/henkel.png" width="404" height="226" alt="Henkel" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/colgate.png" width="640" height="131" alt="Colgate" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="../assets/img/clients/mitsubishi.png" width="325" height="280" alt="Mitsubishi" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/bacardi.png" width="640" height="146" alt="Bacardi" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="../assets/img/clients/tesla.png" width="217" height="280" alt="Tesla" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/philip-morris.png" width="640" height="147" alt="Philip Morris International" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/ameriabank.png" width="640" height="100" alt="Ameriabank" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/nairi.png" width="450" height="159" alt="Nairi Insurance" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="../assets/img/clients/armenia-wine.png" width="449" height="201" alt="Armenia Wine" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/arm-construct.png" width="450" height="147" alt="ARM Construct" loading="lazy" decoding="async"></div><div class="lg__i"><img src="../assets/img/clients/ml-mining.png" width="529" height="58" alt="ML Mining" loading="lazy" decoding="async"></div></div>
   <div class="lg__more rv"><span class="lbl">Also</span><p><b>Smart Solutions, Crown Chemical, Betek, ARGE, Mix Group, Semur, Lia Ceramics, Daroink, Max-Kar, Onsel, MAP Company</b> and 2 more companies.</p></div>
   <div class="lg__note rv"><span>Most logos are originals from the companies’ own websites and Wikimedia Commons; the rest are taken from the current Ayvazyan &amp; Partners website.</span><span class="lbl">List to be confirmed by the company</span></div>
 </div></section>
 
 <section class="band band--paper" id="stay" data-tone="light"><div class="wrap">
-  <div class="sh sh--giant rv"><div class="sh__n"><b>02</b><span class="lbl">STAY program</span></div><div class="sh__t"><h2 class="giant"><b>STAY</b><small>Staff &amp; Training All Year</small></h2><p>A business trainer and a business advisor for your company all year round.</p></div></div>
+  <div class="sec rv"><b>02</b><span>STAY program</span><i aria-hidden="true">02 / 08</i></div>
+  <div class="sh sh--giant rv"><div class="sh__t"><h2 class="giant"><b>STAY</b><small>Staff &amp; Training All Year</small></h2><p>A business trainer and a business advisor for your company all year round.</p></div></div>
   <div class="intro rv"><div class="pills"><span>12 months</span><span>Visits</span><span>Online</span></div><p>The service is delivered through regular visits or online. <span>Here is what the STAY program includes.</span></p></div>
   <div class="svc">
     <a class="svc__i rv" href="#contact"><span class="lbl">01</span><h3>Monthly business training</h3><p>Regular training for your team aligned with your annual goals.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">02</span><h3>Motivation &amp; pay systems</h3><p>Motivation systems and pay mechanisms that reward results.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">03</span><h3>Sales &amp; marketing</h3><p>Consulting on sales and marketing.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">04</span><h3>Management &amp; growth</h3><p>Consulting on management and business development.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">05</span><h3>Coaching for leaders</h3><p>Management coaching directly for the leader or leadership team.</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -393,13 +383,15 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 <div class="tick" aria-hidden="true"><div class="tick__t"><span>Business growth</span><span>Sales growth</span><span>Motivated staff</span><span>Service standards</span><span>Teamwork</span><span>Business growth</span><span>Sales growth</span><span>Motivated staff</span><span>Service standards</span><span>Teamwork</span></div></div>
 
 <section class="band band--blue" id="topics" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>03</b><span class="lbl">Topics</span></div><div class="sh__t"><h2>Ten topics tailored to your company</h2><p>What topics STAY courses cover.</p></div></div>
+  <div class="sec rv"><b>03</b><span>Topics</span><i aria-hidden="true">03 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Ten topics tailored to your company</h2><p>What topics STAY courses cover.</p></div></div>
   <div class="tp"><div class="tp__i rv"><span class="lbl">01</span><b>Sales</b></div><div class="tp__i rv"><span class="lbl">02</span><b>Customer service</b></div><div class="tp__i rv"><span class="lbl">03</span><b>Business communication</b></div><div class="tp__i rv"><span class="lbl">04</span><b>Business negotiations</b></div><div class="tp__i rv"><span class="lbl">05</span><b>Speech &amp; gestures</b></div><div class="tp__i rv"><span class="lbl">06</span><b>Marketing</b></div><div class="tp__i rv"><span class="lbl">07</span><b>Motivation</b></div><div class="tp__i rv"><span class="lbl">08</span><b>Team building</b></div><div class="tp__i rv"><span class="lbl">09</span><b>Leadership</b></div><div class="tp__i rv"><span class="lbl">10</span><b>People management</b></div></div>
   <div class="tp__n rv"><p>Each topic includes many subtopics that we select together to fit your organization’s goals.</p><a class="btn btn--w" href="tel:+37499581919">Call for details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
 <section class="band band--ink" id="founder" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>04</b><span class="lbl">Founder</span></div><div class="sh__t"><h2>Why Vahe Rober Ayvazyan is one of the most sought-after business experts and trainers</h2></div></div>
+  <div class="sec rv"><b>04</b><span>Founder</span><i aria-hidden="true">04 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Why Vahe Rober Ayvazyan is one of the most sought-after business experts and trainers</h2></div></div>
   <div class="fd">
     <figure class="portrait rv"><img src="../assets/img/vahe-portrait.jpg" width="556" height="695" alt="Vahe Rober Ayvazyan" loading="lazy" decoding="async"></figure>
     <div class="rv">
@@ -413,8 +405,9 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 <section class="il" aria-label="From training to measurable results"><img src="../assets/img/stock/interlude-room.jpg" width="1600" height="700" alt="" loading="lazy" decoding="async"><span class="il__src">Unsplash</span><div class="wrap"><span class="lbl">→ 05</span><h2 class="rv">From training to measurable results</h2></div></section>
 
 <section class="band band--white" id="results" data-tone="light"><div class="wrap">
+  <div class="sec rv"><b>05</b><span>Results</span><i aria-hidden="true">05 / 08</i></div>
   <div class="rs">
-    <div class="sh sh--side rv"><div class="sh__n"><b>05</b><span class="lbl">Results</span></div><div class="sh__t"><h2>What you get from the program</h2><p>Fast response and modern solutions to sales, marketing, management, and motivation challenges.</p></div></div>
+    <div class="sh sh--side rv"><div class="sh__t"><h2>What you get from the program</h2><p>Fast response and modern solutions to sales, marketing, management, and motivation challenges.</p></div></div>
     <div class="rs__r">
       <ul class="rv"><li><span>01</span>Business development and growth</li><li><span>02</span>Effective management and motivation solutions</li><li><span>03</span>Sales growth and higher profit</li><li><span>04</span>Trained and motivated staff</li><li><span>05</span>Modern sales and marketing solutions</li><li><span>06</span>New service standards</li><li><span>07</span>Coordinated teamwork</li></ul>
       <figure class="tm rv">
@@ -427,17 +420,20 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 </div></section>
 
 <section class="band band--paper" id="packages" data-tone="light"><div class="wrap">
-  <div class="sh sh--row rv"><div class="sh__n"><span class="sh__pill">06</span><span class="lbl">Packages</span></div><h2>Choose your package and grow your business today</h2><div class="sh__aside"><p>Three formats, from a one-time consultation to full business development.</p><div class="pr__note" style="margin:0"><b>−30%</b>off with a one-year contract.</div></div></div>
+  <div class="sec rv"><b>06</b><span>Packages</span><i aria-hidden="true">06 / 08</i></div>
+  <div class="sh sh--row rv"><h2>Choose your package and grow your business today</h2><div class="sh__aside"><p>Three formats, from a one-time consultation to full business development.</p><div class="pr__note" style="margin:0"><b>−30%</b>off with a one-year contract.</div></div></div>
   <div class="pr"><div class="pk rv"><span class="lbl">One-time</span><h3>STAY Express consulting</h3><div class="pk__p"><s>1,000,000 AMD</s><b>490,000</b><small>AMD · one session</small></div><ul><li>Meeting at your office or at Ayvazyan &amp; Partners</li><li>Consulting on business growth, management, marketing, and sales</li><li>Solutions for a specific business problem or goal</li><li>Also online</li></ul><a class="btn" href="#contact">Choose</a></div><div class="pk rv"><span class="lbl">Monthly</span><h3>STAY Leadership coaching &amp; business training</h3><div class="pk__p"><s>1,350,000 AMD</s><b>from 950,000</b><small>AMD · per month</small></div><ul><li>2–4 meetings per month</li><li>Study of team, business, product, and market</li><li>Coaching and consulting for the leader</li><li>Business training, sales and marketing consulting</li><li>Also online</li></ul><a class="btn" href="#contact">Choose</a></div><div class="pk pk--hl rv"><span class="lbl">Monthly · full program</span><h3>STAY Management &amp; business development</h3><div class="pk__p"><s>8,500,000 AMD</s><b>5,950,000</b><small>AMD · per month</small></div><ul><li>2 business courses per month</li><li>Team, product, competitor, and market study</li><li>Coaching for the leader, attendance at key meetings</li><li>Business management and growth by the A&amp;P team</li><li>Structure, pay, pricing policy, marketing</li></ul><a class="btn" href="#contact">Choose</a></div></div>
 </div></section>
 
 <section class="band band--white" id="insights" data-tone="light"><div class="wrap">
-  <div class="sh sh--out rv"><div class="sh__n"><b>07</b><span class="lbl">Insights</span></div><div class="sh__t"><h2>Notes on sales, management, and training</h2><p>Sample blog section: articles are examples.</p></div></div>
+  <div class="sec rv"><b>07</b><span>Insights</span><i aria-hidden="true">07 / 08</i></div>
+  <div class="sh sh--split rv"><div class="sh__t"><h2>Notes on sales, management, and training</h2><p>Sample blog section: articles are examples.</p></div></div>
   <div class="ins"><a class="post rv" href="#insights"><div class="post__v"><img src="../assets/img/stay-stage.jpg" width="675" height="450" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Sales</span><span class="tag">Sample</span></div><h3>Selling is a relationship, not a script</h3><p>What changes when a team stops pushing products and starts understanding people.</p></a><a class="post rv" href="#insights"><div class="post__v"><img src="../assets/img/stay-room.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Motivation</span><span class="tag">Sample</span></div><h3>Pay that motivates</h3><p>How a bonus system changes sales behavior.</p></a><a class="post rv" href="#insights"><div class="post__v"><img src="../assets/img/stay-audience.jpg" width="949" height="633" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Training</span><span class="tag">Sample</span></div><h3>A whole year, not one seminar</h3><p>Why a one-day course is not enough, and what a year-long program changes.</p></a></div>
 </div></section>
 
 <section class="band band--blue" id="contact" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>08</b><span class="lbl">Contact</span></div><div class="sh__t"><p>Book a call directly with Vahe Rober Ayvazyan.</p></div></div>
+  <div class="sec rv"><b>08</b><span>Contact</span><i aria-hidden="true">08 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><p>Book a call directly with Vahe Rober Ayvazyan.</p></div></div>
   <div class="cta"><h2 class="rv">Request a free consultation</h2></div>
   <div class="ct">
     <div class="ct__info rv">

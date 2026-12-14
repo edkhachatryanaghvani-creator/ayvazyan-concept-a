@@ -69,41 +69,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(243,242,238,.88);backdro
 .band--blue{background:var(--accent);color:#fff}
 .band--ink .lbl,.band--blue .lbl{color:rgba(255,255,255,.62)}
 
-/* section head */
-.sh{display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:var(--pad);align-items:start;padding-top:22px;border-top:1px solid currentColor;margin-bottom:clamp(44px,5vw,76px)}
-.sh__n{display:flex;align-items:baseline;gap:14px}
-.sh__n b{font:500 clamp(44px,5vw,76px)/.85 var(--d);letter-spacing:-.05em;color:var(--accent)}
-.band--blue .sh__n b{color:#fff}
-.band--ink .sh__n b{color:var(--accent2)}
+/* section head: one bar, same place and size in every section */
+.sec{display:flex;align-items:baseline;gap:clamp(14px,1.8vw,26px);padding-top:clamp(14px,1.4vw,20px);border-top:2px solid currentColor;margin-bottom:clamp(32px,4vw,56px)}
+.sec b{font:500 clamp(64px,7vw,112px)/.8 var(--d);letter-spacing:-.05em;color:var(--accent)}
+.band--blue .sec b{color:#fff}
+.band--ink .sec b{color:var(--accent2)}
+.sec span{font:500 clamp(22px,2.1vw,32px)/1.1 var(--d);letter-spacing:-.015em}
+.sec i{margin-left:auto;font:500 13px var(--m);font-style:normal;letter-spacing:.06em;color:var(--soft)}
+.band--ink .sec i,.band--blue .sec i{color:rgba(255,255,255,.7)}
+.sh{display:grid;gap:18px;margin-bottom:clamp(44px,5vw,72px)}
 .sh__t{display:grid;gap:18px}
 .sh h2{font:500 clamp(34px,4.6vw,72px)/1.02 var(--d);letter-spacing:var(--tr2);margin:0;max-width:20ch}
 html[lang=hy] .sh h2{font-size:clamp(30px,3.8vw,58px);line-height:1.12}
 .sh p{margin:0;max-width:56ch;color:var(--soft);font-size:17px}
 .band--ink .sh p,.band--blue .sh p{color:rgba(255,255,255,.72)}
-/* 01: centred */
-.sh--center{grid-template-columns:1fr;justify-items:center;text-align:center;border-top:0;padding-top:0}
-.sh--center .sh__n{flex-direction:column;align-items:center;gap:10px}
-.sh--center .sh__t{justify-items:center}.sh--center h2{max-width:16ch}
-/* 02: giant word */
-.sh--giant{grid-template-columns:1fr auto;align-items:end;border-top:0;padding-top:0}
-.sh--giant .sh__n{order:2;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:14px}
+/* body variety (heading block only, never the bar) */
 .sh--giant h2{max-width:none}
 .giant b{display:block;font:600 clamp(120px,19vw,300px)/.78 var(--d);letter-spacing:-.065em;color:var(--accent);margin-left:-.04em}
 .giant small{display:block;font:500 clamp(24px,2.6vw,40px)/1.1 var(--d);letter-spacing:-.02em;margin-top:clamp(14px,1.6vw,24px)}
-/* 05: sticky side column */
-.sh--side{display:block;border-top:0;padding-top:0;margin:0;position:sticky;top:112px}
-.sh--side .sh__n{margin-bottom:clamp(24px,3vw,40px)}
-.sh--side .sh__n b{font-size:clamp(88px,10vw,160px)}
-.sh--side .sh__t{gap:22px}
-/* 06: headline + aside */
-.sh--row{grid-template-columns:1.5fr 1fr;grid-template-areas:"k k" "h a";align-items:end;border-top:0;padding-top:0;row-gap:clamp(20px,2.4vw,32px)}
-.sh--row .sh__n{grid-area:k}.sh--row h2{grid-area:h;max-width:18ch}
+.sh--side{margin:0;position:sticky;top:112px}
+.sh--row{grid-template-columns:1.5fr 1fr;grid-template-areas:"h a";align-items:end;column-gap:var(--pad)}
+.sh--row h2{grid-area:h;max-width:18ch}
+html[lang=hy] .sh--row h2{max-width:26ch}
 .sh__aside{grid-area:a;display:grid;gap:16px;padding-left:24px;border-left:2px solid var(--accent)}
-.sh__pill{display:inline-grid;place-items:center;min-width:56px;height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font:500 15px var(--m)}
-/* 07: outlined number on the right */
-.sh--out{grid-template-columns:3fr 1fr;align-items:end}
-.sh--out .sh__n{order:2;justify-content:flex-end;flex-direction:column;align-items:flex-end;gap:8px}
-.sh--out .sh__n b{font-size:clamp(96px,12vw,190px);color:transparent;-webkit-text-stroke:2px var(--accent)}
+.sh--split{grid-template-columns:1.4fr 1fr;align-items:end;column-gap:var(--pad)}
 
 /* hero */
 .hero{padding-block:clamp(36px,4.5vw,64px) clamp(72px,8vw,120px)}
@@ -279,7 +268,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
   .lg{grid-template-columns:repeat(4,1fr)}
   .hero__grid{grid-template-columns:1fr}.stage{min-height:clamp(360px,64vw,560px)}
   .sh--side{position:static;margin-bottom:clamp(36px,5vw,56px)}
-  .sh--row{grid-template-columns:1fr;grid-template-areas:"k" "h" "a"}
+  .sh--row{grid-template-columns:1fr;grid-template-areas:"h" "a"}
   .mnav .lang a{min-height:44px;min-width:52px}
   .svc__i{grid-template-columns:1fr 56px;gap:12px 20px}
   .svc__i .lbl{grid-column:1/-1}.svc__i p{grid-column:1}.svc__arr{grid-row:2/4;grid-column:2}
@@ -301,14 +290,13 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 }
 @media (max-width:700px){
   .hd__r>.lang{display:none}
-  .sh,.intro{grid-template-columns:1fr;gap:14px}
+  .intro{grid-template-columns:1fr;gap:14px}
+  .sh--split{grid-template-columns:1fr}
+  .sec i{display:none}
   .stage{border-radius:20px}
   .stage__amp{font-size:220px;opacity:.6}
   .stage__cap{right:20px;bottom:150px}
   .stage__ring{width:96px}
-  .sh--giant,.sh--out{grid-template-columns:1fr}
-  .sh--giant .sh__n,.sh--out .sh__n{order:0;align-items:flex-start;padding:0}
-  .sh--center{justify-items:start;text-align:left}.sh--center .sh__n{align-items:flex-start}.sh--center .sh__t{justify-items:start}
   .lg__more{grid-template-columns:1fr;gap:10px}
   .sh__aside{padding-left:16px}
   .hd{height:64px}.logo{font-size:18px}
@@ -374,14 +362,16 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 </section>
 
 <section class="band band--white" id="clients" data-tone="light"><div class="wrap">
-  <div class="sh sh--center rv"><div class="sh__n"><b>01</b><span class="lbl">Հաճախորդներ</span></div><div class="sh__t"><h2>Մեզ արդեն վստահել են</h2><p>Միջազգային բրենդներ և հայկական առաջատար ընկերություններ, որոնց թիմերի հետ աշխատել ենք։</p></div></div>
+  <div class="sec rv"><b>01</b><span>Հաճախորդներ</span><i aria-hidden="true">01 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Մեզ արդեն վստահել են</h2><p>Միջազգային բրենդներ և հայկական առաջատար ընկերություններ, որոնց թիմերի հետ աշխատել ենք։</p></div></div>
   <div class="lg rv"><div class="lg__i"><img src="assets/img/clients/grohe.png" width="640" height="272" alt="Grohe" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/henkel.png" width="404" height="226" alt="Henkel" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/colgate.png" width="640" height="131" alt="Colgate" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="assets/img/clients/mitsubishi.png" width="325" height="280" alt="Mitsubishi" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/bacardi.png" width="640" height="146" alt="Bacardi" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="assets/img/clients/tesla.png" width="217" height="280" alt="Tesla" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/philip-morris.png" width="640" height="147" alt="Philip Morris International" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/ameriabank.png" width="640" height="100" alt="Ameriabank" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/nairi.png" width="450" height="159" alt="Nairi Insurance" loading="lazy" decoding="async"></div><div class="lg__i"><img class="tall" src="assets/img/clients/armenia-wine.png" width="449" height="201" alt="Armenia Wine" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/arm-construct.png" width="450" height="147" alt="ARM Construct" loading="lazy" decoding="async"></div><div class="lg__i"><img src="assets/img/clients/ml-mining.png" width="529" height="58" alt="ML Mining" loading="lazy" decoding="async"></div></div>
   <div class="lg__more rv"><span class="lbl">Նաև</span><p><b>Smart Solutions, Crown Chemical, Betek, ARGE, Mix Group, Semur, Lia Ceramics, Daroink, Max-Kar, Onsel, MAP Company</b> և ևս 2 ընկերություն։</p></div>
   <div class="lg__note rv"><span>Լոգոների մեծ մասը բնօրինակներ են՝ ընկերությունների կայքերից և Wikimedia Commons-ից, մնացածը՝ Ayvazyan &amp; Partners-ի գործող կայքից։</span><span class="lbl">Ցանկը կհաստատի ընկերությունը</span></div>
 </div></section>
 
 <section class="band band--paper" id="stay" data-tone="light"><div class="wrap">
-  <div class="sh sh--giant rv"><div class="sh__n"><b>02</b><span class="lbl">STAY ծրագիր</span></div><div class="sh__t"><h2 class="giant"><b>STAY</b><small>Staff &amp; Training All Year</small></h2><p>Բիզնես թրեյներ և բիզնես խորհրդատու Ձեր ընկերության համար՝ ամբողջ տարին։</p></div></div>
+  <div class="sec rv"><b>02</b><span>STAY ծրագիր</span><i aria-hidden="true">02 / 08</i></div>
+  <div class="sh sh--giant rv"><div class="sh__t"><h2 class="giant"><b>STAY</b><small>Staff &amp; Training All Year</small></h2><p>Բիզնես թրեյներ և բիզնես խորհրդատու Ձեր ընկերության համար՝ ամբողջ տարին։</p></div></div>
   <div class="intro rv"><div class="pills"><span>12 ամիս</span><span>Այցեր</span><span>Առցանց</span></div><p>Ծառայությունն իրականացվում է պարբերաբար այցերի կամ առցանց միջոցով։ <span>Ահա թե ինչ է ներառում STAY ծրագիրը։</span></p></div>
   <div class="svc">
     <a class="svc__i rv" href="#contact"><span class="lbl">01</span><h3>Ամենամսյա բիզնես դասընթացներ</h3><p>Կանոնավոր դասընթացներ Ձեր թիմի համար՝ տարվա նպատակներին համապատասխան։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">02</span><h3>Մոտիվացիոն համակարգեր</h3><p>Մոտիվացիոն համակարգեր և աշխատավարձի մեխանիզմներ, որոնք խրախուսում են արդյունքը։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">03</span><h3>Վաճառք և մարքեթինգ</h3><p>Խորհրդատվություն վաճառքի և մարքեթինգի ուղղությամբ։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">04</span><h3>Կառավարում և զարգացում</h3><p>Խորհրդատվություն կառավարման և զարգացման ուղղությամբ։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="svc__i rv" href="#contact"><span class="lbl">05</span><h3>Քոուչինգ ղեկավարի համար</h3><p>Կառավարման քոուչինգ անմիջապես ղեկավարի կամ ղեկավարության համար։</p><span class="svc__arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -393,13 +383,15 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 <div class="tick" aria-hidden="true"><div class="tick__t"><span>Բիզնեսի աճ</span><span>Վաճառքի աճ</span><span>Մոտիվացված կադրեր</span><span>Սպասարկման ստանդարտներ</span><span>Թիմային աշխատանք</span><span>Բիզնեսի աճ</span><span>Վաճառքի աճ</span><span>Մոտիվացված կադրեր</span><span>Սպասարկման ստանդարտներ</span><span>Թիմային աշխատանք</span></div></div>
 
 <section class="band band--blue" id="topics" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>03</b><span class="lbl">Թեմաներ</span></div><div class="sh__t"><h2>Տասը թեմա՝ հարմարեցված Ձեր ընկերությանը</h2><p>Ի՞նչ թեմաներով են հագեցած STAY դասընթացները։</p></div></div>
+  <div class="sec rv"><b>03</b><span>Թեմաներ</span><i aria-hidden="true">03 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Տասը թեմա՝ հարմարեցված Ձեր ընկերությանը</h2><p>Ի՞նչ թեմաներով են հագեցած STAY դասընթացները։</p></div></div>
   <div class="tp"><div class="tp__i rv"><span class="lbl">01</span><b>Վաճառք</b></div><div class="tp__i rv"><span class="lbl">02</span><b>Սպասարկում</b></div><div class="tp__i rv"><span class="lbl">03</span><b>Գործարար հաղորդակցություն</b></div><div class="tp__i rv"><span class="lbl">04</span><b>Գործարար բանակցություններ</b></div><div class="tp__i rv"><span class="lbl">05</span><b>Խոսք և ժեստեր</b></div><div class="tp__i rv"><span class="lbl">06</span><b>Մարքեթինգ</b></div><div class="tp__i rv"><span class="lbl">07</span><b>Մոտիվացիա</b></div><div class="tp__i rv"><span class="lbl">08</span><b>Թիմբիլդինգ</b></div><div class="tp__i rv"><span class="lbl">09</span><b>Առաջնորդություն</b></div><div class="tp__i rv"><span class="lbl">10</span><b>Անձնակազմի կառավարում</b></div></div>
   <div class="tp__n rv"><p>Յուրաքանչյուր թեմա բաղկացած է բազում ենթաթեմաներից, որոնք կարող ենք միասին որոշել և հարմարեցնել Ձեր կազմակերպության նպատակներին։</p><a class="btn btn--w" href="tel:+37499581919">Մանրամասների համար զանգահարել <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
 <section class="band band--ink" id="founder" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>04</b><span class="lbl">Հիմնադիր</span></div><div class="sh__t"><h2>Ինչո՞ւ են Վահե Ռոբեր Այվազյանին համարում ժամանակի ամենապահանջված բիզնես փորձագետն ու թրեյները</h2></div></div>
+  <div class="sec rv"><b>04</b><span>Հիմնադիր</span><i aria-hidden="true">04 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><h2>Ինչո՞ւ են Վահե Ռոբեր Այվազյանին համարում ժամանակի ամենապահանջված բիզնես փորձագետն ու թրեյները</h2></div></div>
   <div class="fd">
     <figure class="portrait rv"><img src="assets/img/vahe-portrait.jpg" width="556" height="695" alt="Վահե Ռոբեր Այվազյան" loading="lazy" decoding="async"></figure>
     <div class="rv">
@@ -413,8 +405,9 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 <section class="il" aria-label="Ուսուցումից՝ չափելի արդյունքների"><img src="assets/img/stock/interlude-room.jpg" width="1600" height="700" alt="" loading="lazy" decoding="async"><span class="il__src">Unsplash</span><div class="wrap"><span class="lbl">→ 05</span><h2 class="rv">Ուսուցումից՝ չափելի արդյունքների</h2></div></section>
 
 <section class="band band--white" id="results" data-tone="light"><div class="wrap">
+  <div class="sec rv"><b>05</b><span>Արդյունքներ</span><i aria-hidden="true">05 / 08</i></div>
   <div class="rs">
-    <div class="sh sh--side rv"><div class="sh__n"><b>05</b><span class="lbl">Արդյունքներ</span></div><div class="sh__t"><h2>Ի՞նչ կունենաք ծառայության արդյունքում</h2><p>Վաճառքի, մարքեթինգի, կառավարման և մոտիվացիոն խնդիրների արագ արձագանք և ժամանակակից լուծումներ։</p></div></div>
+    <div class="sh sh--side rv"><div class="sh__t"><h2>Ի՞նչ կունենաք ծառայության արդյունքում</h2><p>Վաճառքի, մարքեթինգի, կառավարման և մոտիվացիոն խնդիրների արագ արձագանք և ժամանակակից լուծումներ։</p></div></div>
     <div class="rs__r">
       <ul class="rv"><li><span>01</span>Բիզնեսի զարգացում և աճ</li><li><span>02</span>Կառավարման և մոտիվացիոն արդյունավետ լուծումներ</li><li><span>03</span>Վաճառքի աճ և շահույթի մեծացում</li><li><span>04</span>Վերապատրաստված և մոտիվացված կադրեր</li><li><span>05</span>Ժամանակակից լուծումներ վաճառքում և մարքեթինգում</li><li><span>06</span>Սպասարկման նորագույն ստանդարտներ</li><li><span>07</span>Թիմային և համակարգված աշխատանք</li></ul>
       <figure class="tm rv">
@@ -427,17 +420,20 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,96px) 0 28px}
 </div></section>
 
 <section class="band band--paper" id="packages" data-tone="light"><div class="wrap">
-  <div class="sh sh--row rv"><div class="sh__n"><span class="sh__pill">06</span><span class="lbl">Փաթեթներ</span></div><h2>Ընտրե՛ք Ձեր նախընտրած փաթեթը և զարգացրե՛ք բիզնեսը հենց այսօր</h2><div class="sh__aside"><p>Երեք ձևաչափ՝ մեկանգամյա խորհրդատվությունից մինչև բիզնեսի ամբողջական զարգացում։</p><div class="pr__note" style="margin:0"><b>−30%</b>զեղչը գործում է մեկ տարվա պայմանագրի դեպքում։</div></div></div>
+  <div class="sec rv"><b>06</b><span>Փաթեթներ</span><i aria-hidden="true">06 / 08</i></div>
+  <div class="sh sh--row rv"><h2>Ընտրե՛ք Ձեր նախընտրած փաթեթը և զարգացրե՛ք բիզնեսը հենց այսօր</h2><div class="sh__aside"><p>Երեք ձևաչափ՝ մեկանգամյա խորհրդատվությունից մինչև բիզնեսի ամբողջական զարգացում։</p><div class="pr__note" style="margin:0"><b>−30%</b>զեղչը գործում է մեկ տարվա պայմանագրի դեպքում։</div></div></div>
   <div class="pr"><div class="pk rv"><span class="lbl">Մեկանգամյա</span><h3>STAY Էքսպրես խորհրդատվություն</h3><div class="pk__p"><s>1,000,000 դրամ</s><b>490,000</b><small>դրամ · 1 անգամ</small></div><ul><li>Հանդիպում Ձեր կամ Ayvazyan &amp; Partners-ի գրասենյակում</li><li>Բիզնեսի զարգացման, կառավարման, մարքեթինգի և վաճառքի խորհրդատվություն</li><li>Լուծումներ յուրաքանչյուր բիզնես խնդրի կամ նպատակի համար</li><li>Նաև առցանց</li></ul><a class="btn" href="#contact">Ընտրել</a></div><div class="pk rv"><span class="lbl">Ամսական</span><h3>STAY Ղեկավարման քոուչինգ և բիզնես դասընթացներ</h3><div class="pk__p"><s>1,350,000 դրամ</s><b>950,000</b><small>դրամ · ամսական սկսած</small></div><ul><li>Ամսական 2–4 հանդիպում</li><li>Թիմի, բիզնեսի, պրոդուկտի և շուկայի ուսումնասիրություն</li><li>Քոուչինգ և խորհրդատվություն ղեկավարի համար</li><li>Բիզնես դասընթացներ, վաճառքի և մարքեթինգի խորհրդատվություն</li><li>Նաև առցանց</li></ul><a class="btn" href="#contact">Ընտրել</a></div><div class="pk pk--hl rv"><span class="lbl">Ամսական · ամբողջական</span><h3>STAY Կառավարում և բիզնեսի զարգացում</h3><div class="pk__p"><s>8,500,000 դրամ</s><b>5,950,000</b><small>դրամ · ամսական</small></div><ul><li>Ամսական 2 բիզնես դասընթաց</li><li>Թիմի, պրոդուկտի, մրցակիցների և շուկայի ուսումնասիրություն</li><li>Քոուչինգ ղեկավարի համար, մասնակցություն կարևոր ժողովներին</li><li>Բիզնեսի կառավարում և զարգացում A&amp;P թիմի կողմից</li><li>Կառուցվածք, աշխատավարձ, գնային քաղաքականություն, մարքեթինգ</li></ul><a class="btn" href="#contact">Ընտրել</a></div></div>
 </div></section>
 
 <section class="band band--white" id="insights" data-tone="light"><div class="wrap">
-  <div class="sh sh--out rv"><div class="sh__n"><b>07</b><span class="lbl">Բլոգ</span></div><div class="sh__t"><h2>Նշումներ վաճառքի, կառավարման և ուսուցման մասին</h2><p>Բլոգի բաժնի օրինակ. հոդվածները նմուշներ են։</p></div></div>
+  <div class="sec rv"><b>07</b><span>Բլոգ</span><i aria-hidden="true">07 / 08</i></div>
+  <div class="sh sh--split rv"><div class="sh__t"><h2>Նշումներ վաճառքի, կառավարման և ուսուցման մասին</h2><p>Բլոգի բաժնի օրինակ. հոդվածները նմուշներ են։</p></div></div>
   <div class="ins"><a class="post rv" href="#insights"><div class="post__v"><img src="assets/img/stay-stage.jpg" width="675" height="450" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Վաճառք</span><span class="tag">Օրինակ</span></div><h3>Վաճառքը հարաբերություն է, ոչ թե սցենար</h3><p>Ինչ է փոխվում, երբ թիմը դադարում է «վաճառել» և սկսում է հասկանալ մարդկանց։</p></a><a class="post rv" href="#insights"><div class="post__v"><img src="assets/img/stay-room.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Մոտիվացիա</span><span class="tag">Օրինակ</span></div><h3>Աշխատավարձ, որը մոտիվացնում է</h3><p>Ինչպես է բոնուսային համակարգը փոխում վաճառողի վարքը։</p></a><a class="post rv" href="#insights"><div class="post__v"><img src="assets/img/stay-audience.jpg" width="949" height="633" alt="" loading="lazy" decoding="async"></div><div class="post__m"><span class="lbl">Ուսուցում</span><span class="tag">Օրինակ</span></div><h3>Ամբողջ տարի, ոչ թե մեկ սեմինար</h3><p>Ինչու մեկօրյա դասընթացը բավարար չէ, և ինչ է փոխում տարեկան ծրագիրը։</p></a></div>
 </div></section>
 
 <section class="band band--blue" id="contact" data-tone="dark"><div class="wrap">
-  <div class="sh rv"><div class="sh__n"><b>08</b><span class="lbl">Կապ</span></div><div class="sh__t"><p>Պատվիրե՛ք զանգ անմիջապես Վահե Ռոբեր Այվազյանի հետ։</p></div></div>
+  <div class="sec rv"><b>08</b><span>Կապ</span><i aria-hidden="true">08 / 08</i></div>
+  <div class="sh rv"><div class="sh__t"><p>Պատվիրե՛ք զանգ անմիջապես Վահե Ռոբեր Այվազյանի հետ։</p></div></div>
   <div class="cta"><h2 class="rv">Դիմե՛ք անվճար խորհրդատվության համար</h2></div>
   <div class="ct">
     <div class="ct__info rv">
