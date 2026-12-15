@@ -136,14 +136,17 @@ html[lang=ru] .hero h1{font-size:clamp(42px,5.2vw,88px)}
 .pills span{font:500 13px var(--m);padding:8px 12px;border-radius:999px;border:1px solid var(--ink)}
 .svc{border-top:1px solid var(--ink)}
 .svc__i{position:relative;display:grid;grid-template-columns:minmax(180px,1fr) 2fr 1fr 56px;gap:var(--pad);align-items:center;padding:30px 0;border-bottom:1px solid var(--line);isolation:isolate}
-.svc__i::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
-.svc__i:hover::before{transform:scaleY(1)}
-.svc__i:hover{color:#fff}.svc__i:hover .lbl,.svc__i:hover p{color:rgba(255,255,255,.8)}
+.svc__i::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--accent);opacity:0;transition:opacity .45s ease;z-index:-1}
+.svc__i h3,.svc__i .lbl{transition:color .45s ease}
+.svc__i.is-on::before{opacity:1}
+.svc__i.is-on{color:#fff}.svc__i.is-on .lbl,.svc__i.is-on p{color:rgba(255,255,255,.85)}
+.svc__i.is-on .svc__arr{transform:rotate(-45deg);background:#fff;color:var(--accent);border-color:#fff}
+@media (hover:hover){.svc__i:hover::before{opacity:1}.svc__i:hover{color:#fff}.svc__i:hover .lbl,.svc__i:hover p{color:rgba(255,255,255,.85)}}
 .svc__i h3{font:500 clamp(26px,3vw,46px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 html[lang=hy] .svc__i h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.01em}
-.svc__i p{margin:0;color:var(--soft);font-size:15px;max-width:36ch;transition:color .3s}
-.svc__arr{width:56px;height:56px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease)}
-.svc__i:hover .svc__arr{transform:rotate(-45deg);background:#fff;color:var(--accent);border-color:#fff}
+.svc__i p{margin:0;color:var(--soft);font-size:15px;max-width:36ch;transition:color .45s ease}
+.svc__arr{width:56px;height:56px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .45s var(--ease),background-color .45s ease,color .45s ease,border-color .45s ease}
+@media (hover:hover){.svc__i:hover .svc__arr{transform:rotate(-45deg);background:#fff;color:var(--accent);border-color:#fff}}
 .svc__arr svg{width:20px;height:20px}
 
 /* ticker */
@@ -480,6 +483,12 @@ const mark=()=>{const y=innerHeight*.45;let cur=null;secs.forEach(s=>{const r=s.
   document.querySelectorAll('.sx a,.nav a').forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id));
   sx.classList.toggle('dark',!!cur&&cur.dataset.tone==='dark')};
 addEventListener('scroll',mark,{passive:true});mark();
+/* STAY rows on touch screens: the row crossing the middle of the screen fills blue */
+(()=>{const rows=document.querySelectorAll('.svc__i');if(!rows.length||!('IntersectionObserver' in window))return;
+  const mq=matchMedia('(hover:none)');let io=null;
+  const on=()=>{if(mq.matches&&!io){io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-on',e.isIntersecting)),{rootMargin:'-50% 0px -50% 0px',threshold:0});rows.forEach(r=>io.observe(r))}
+    else if(!mq.matches&&io){io.disconnect();io=null;rows.forEach(r=>r.classList.remove('is-on'))}};
+  on();mq.addEventListener('change',on)})();
 /* smooth wheel scroll: desktop mouse only; trackpad, keyboard, scrollbar, touch stay native; off with reduced motion */
 (()=>{const mq=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1121px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
   let tgt=0,cur=0,set=0,raf=0,last=0;const T=120,de=document.documentElement;
